@@ -3,7 +3,13 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
-import { STEPS, SAFETY } from "@/lib/caseData";
+import { SAFETY } from "@/lib/caseData";
+
+const HOW = [
+  { t: "Read the denial", d: "Marioplan pinpoints the exact question the insurer says is unanswered." },
+  { t: "Search records anywhere", d: "Add records from any provider, in any country. Marioplan surfaces cited evidence." },
+  { t: "Brief the care team", d: "Doctors and pharmacists get an organized brief to use in their own letters." },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Marioplan — AI care companion for Tier 4 & 5 medications" }] }),
@@ -26,11 +32,11 @@ function Home() {
               could strengthen a coverage request — wherever that information lives.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/case/$step" params={{ step: "1" }}
+              <Link to="/demo"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
-                Open the case file <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                Try the live demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
-              <span className="text-sm text-muted-foreground">A real appeal, in six steps · ~2 min</span>
+              <span className="text-sm text-muted-foreground">Replay a real appeal · ~2 min</span>
             </div>
           </motion.div>
           <HeroFolder />
@@ -38,12 +44,12 @@ function Home() {
 
         <section className="border-t border-border py-14">
           <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-            {STEPS.map((s) => (
-              <li key={s.n} className="flex gap-4">
-                <span className="font-mono text-sm text-primary pt-0.5">0{s.n}</span>
+            {HOW.map((s, i) => (
+              <li key={s.t} className="flex gap-4">
+                <span className="font-mono text-sm text-primary pt-0.5">0{i + 1}</span>
                 <div>
-                  <div className="font-medium">{s.tab}</div>
-                  <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.title}</div>
+                  <div className="font-medium">{s.t}</div>
+                  <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.d}</div>
                 </div>
               </li>
             ))}
