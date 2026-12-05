@@ -1,14 +1,20 @@
 import { motion } from "framer-motion";
-import { Paperclip } from "lucide-react";
+import { Paperclip, Link2 } from "lucide-react";
 import ObjectionCard from "@/components/demo/ObjectionCard";
-import EvidenceCard from "@/components/demo/EvidenceCard";
+import CriteriaCard from "@/components/demo/CriteriaCard";
 import BriefCard from "@/components/demo/BriefCard";
 import OutcomeCard from "@/components/demo/OutcomeCard";
 
-const CARDS = { objection: ObjectionCard, evidence: EvidenceCard, brief: BriefCard, outcome: OutcomeCard };
+const CARDS = {
+  objection: ObjectionCard,
+  criteriaBefore: () => <CriteriaCard />,
+  criteriaAfter: () => <CriteriaCard after />,
+  brief: BriefCard,
+  outcome: OutcomeCard,
+};
 
-export function Avatar() {
-  return <span className="h-8 w-8 shrink-0 rounded-lg bg-primary text-primary-foreground grid place-items-center font-heading text-base">M</span>;
+export function Avatar({ hidden }) {
+  return <span className={`h-8 w-8 shrink-0 rounded-lg bg-primary text-primary-foreground grid place-items-center font-heading text-base ${hidden ? "invisible" : ""}`}>M</span>;
 }
 
 export function UserMessage({ text, attachments }) {
@@ -26,13 +32,23 @@ export function UserMessage({ text, attachments }) {
   );
 }
 
-export function AssistantMessage({ text, card }) {
+export function AssistantMessage({ text, card, chips, after, delay = 0, hideAvatar }) {
   const Card = card ? CARDS[card] : null;
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
-      <Avatar />
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay }} className="flex gap-3">
+      <Avatar hidden={hideAvatar} />
       <div className="flex-1 min-w-0 max-w-[92%] space-y-3">
         <p className="text-sm leading-relaxed text-foreground/90 pt-1">{text}</p>
+        {chips && (
+          <div className="flex flex-wrap gap-1.5">
+            {chips.map((c) => (
+              <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+                <Link2 className="h-3 w-3" />{c}
+              </span>
+            ))}
+          </div>
+        )}
+        {after && <p className="text-sm leading-relaxed text-foreground/90">{after}</p>}
         {Card && <Card />}
       </div>
     </motion.div>

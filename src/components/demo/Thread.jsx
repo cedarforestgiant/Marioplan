@@ -16,7 +16,9 @@ export default function Thread({ step, pending }) {
         <Fragment key={i}>
           {t.divider && <Divider label={t.divider} />}
           <UserMessage text={t.reply} attachments={t.attachments} />
-          <AssistantMessage text={t.assistant} card={t.card} />
+          {t.assistant.map((m, j) => (
+            <AssistantMessage key={j} {...m} hideAvatar={j > 0} delay={i === step - 1 ? j * 0.6 : 0} />
+          ))}
         </Fragment>
       ))}
       {p && (

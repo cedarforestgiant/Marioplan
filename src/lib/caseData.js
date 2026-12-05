@@ -1,68 +1,70 @@
-// Demo case content. Illustrative placeholder material based on a real case; details simplified.
-export const STEPS = [
-  { n: 1, key: "denial", tab: "Denial", title: "A high-cost medication is denied — twice." },
-  { n: 2, key: "gap", tab: "Evidence gap", title: "The insurer names the question the appeal must answer." },
-  { n: 3, key: "source", tab: "Overlooked source", title: "The answer already existed — in records abroad." },
-  { n: 4, key: "discovery", tab: "AI discovery", title: "Marioplan reads the records and surfaces what matters." },
-  { n: 5, key: "handoff", tab: "Clinician handoff", title: "The care team writes the appeal — in their own words." },
-  { n: 6, key: "outcome", tab: "Outcome", title: "The appeal is approved." },
-];
-
+// Demo case content. Simulated sample data based on a real case; details simplified.
 export const CASE = {
   patient: "My dad",
-  medication: "Promacta (eltrombopag)",
-  tier: "Tier 5 · Specialty",
+  medication: "Promacta (eltrombopag olamine)",
+  tier: "Tier 5 · Specialty · Non-preferred",
   insurerQuote:
     "The submitted appeal does not demonstrate why the requested medication is preferred over formulary alternatives.",
 };
+
+export const CONNECTIONS = ["MyChart · UCSF", "MyChart · John Muir"];
 
 export const RECORDS = [
   {
     id: "A",
     title: "Hematology clinic notes",
-    origin: "Treating physician, abroad",
-    years: "Multi-year history",
+    origin: "Treating hematologist, abroad",
+    years: "Jan–Apr 2026",
     excerpt:
-      "Patient previously trialed first-line therapy with inadequate and short-lived response; switched after documented relapse.",
+      "Feb 2026: prednisone 1 mg/kg, platelets 64 at week 2. Mar: relapse to 22 after taper. IVIG 1 g/kg ×2, response ~10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
   },
   {
     id: "B",
     title: "Treatment summary letter",
-    origin: "Treating physician, abroad",
-    years: "Physician rationale",
+    origin: "Treating hematologist, abroad",
+    years: "Sep 2026",
     excerpt:
-      "Alternative agent discontinued due to intolerance. Eltrombopag selected as preferred option given prior course.",
+      "Eltrombopag olamine is the preferred agent given failed first-line therapy and a stable response. Recommend continuation without change of formulation or agent.",
   },
   {
     id: "C",
     title: "Lab trend report",
     origin: "Hospital lab, abroad",
-    years: "Longitudinal results",
-    excerpt:
-      "Sustained, stable response observed after initiation of eltrombopag, maintained across follow-up visits.",
+    years: "Jan–Sep 2026",
+    excerpt: "Baseline platelets 18×10⁹/L (Jan 2026). On eltrombopag: 85–130×10⁹/L across 6 visits.",
   },
 ];
 
-export const POINTS = [
+// Plan prior authorization criteria (simulated), before and after adding outside records.
+export const CRITERIA = [
   {
-    label: "Prior alternatives were tried",
-    text: "First-line therapy was already trialed, with an inadequate and short-lived response.",
-    source: "A",
+    label: "Diagnosis of persistent or chronic ITP (≥ 3 months)",
+    before: { met: true, note: "Persistent ITP documented at ED visit and hematology consult", sources: CONNECTIONS },
   },
   {
-    label: "An alternative was not tolerated",
-    text: "Another agent was discontinued because of documented intolerance.",
-    source: "B",
+    label: "Prescribed by or in consultation with a hematologist",
+    before: { met: true, note: "Prescriber: UCSF Hematology", sources: ["MyChart · UCSF"] },
   },
   {
-    label: "The treating doctor's rationale",
-    text: "The original physician explicitly selected this medication as the preferred option given the prior course.",
-    source: "B",
+    label: "Baseline platelets < 30×10⁹/L, or increased bleeding risk",
+    before: { met: false, note: "Connected records only show on-treatment counts (95–130×10⁹/L)" },
+    after: { note: "Baseline 18×10⁹/L at diagnosis, Jan 2026", sources: ["C"] },
   },
   {
-    label: "Documented stable response",
-    text: "Lab trends show a sustained, stable response after starting this medication.",
-    source: "C",
+    label: "Insufficient response or intolerance to corticosteroids or IVIG",
+    before: { met: false, note: "No prior therapy documented" },
+    after: {
+      note: "Prednisone 1 mg/kg (Feb 2026): rose to 64, relapsed to 22 within 3 weeks of taper. IVIG 1 g/kg ×2 (Mar 2026): response lasted ~10 days.",
+      sources: ["A"],
+    },
+  },
+  {
+    label: "Formulary exception: medical reason preferred alternatives (Alvaiz, Doptelet) are not appropriate",
+    before: { met: false, note: "Not addressed. This is the insurer's stated reason for denial." },
+    after: {
+      note: "Stable at 85–130×10⁹/L on eltrombopag olamine since Apr 2026. Treating hematologist advises against switching to Alvaiz (different formulation, requires re-titration) or Doptelet (different agent) while response is stable.",
+      sources: ["B", "C"],
+    },
   },
 ];
 

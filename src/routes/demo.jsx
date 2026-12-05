@@ -59,7 +59,7 @@ function Demo() {
             <Thread step={step} pending={pending} />
           </div>
           <div className="border-t border-border p-4">
-            <Composer step={step} busy={!!pending} onSend={send} onReset={reset} />
+            <Composer step={step} busy={!!pending} onSend={send} />
           </div>
         </section>
         <CaseFilePanel state={caseState} />

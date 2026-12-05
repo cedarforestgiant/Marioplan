@@ -1,15 +1,18 @@
 import { Copy, FileText } from "lucide-react";
 import { toast } from "sonner";
-import { CASE, POINTS } from "@/lib/caseData";
+import { CASE, CRITERIA } from "@/lib/caseData";
+
+const src = (s) => (s.length === 1 ? `Record ${s}` : s);
+const rowOf = (c) => c.after || c.before;
 
 const briefText = () =>
   [
-    `Care team brief: coverage appeal for ${CASE.medication}`,
+    `Care team brief: prior authorization appeal for ${CASE.medication}`,
     ``,
     `Insurer's stated reason: "${CASE.insurerQuote}"`,
     ``,
-    `Supporting evidence from prior records (not in original request):`,
-    ...POINTS.map((p) => `- ${p.text} [Record ${p.source}]`),
+    `Plan criteria and supporting evidence:`,
+    ...CRITERIA.map((c, i) => `${i + 1}. ${c.label}\n   ${rowOf(c).note} [${rowOf(c).sources.map(src).join(", ")}]`),
     ``,
     `For clinician review. Use only what you judge accurate and appropriate.`,
   ].join("\n");
@@ -27,12 +30,17 @@ export default function BriefCard() {
           <Copy className="h-3 w-3" /> Copy
         </button>
       </div>
-      <div className="p-4 text-sm space-y-2">
-        <div className="text-muted-foreground text-xs">To: U.S. treating physician, clinical pharmacist</div>
-        <div><span className="font-medium">Objection:</span> medication not shown to be preferred.</div>
-        <ul className="space-y-1 text-foreground/80">
-          {POINTS.map((p) => <li key={p.label}>· {p.label} <span className="font-mono text-[10px] text-primary">[{p.source}]</span></li>)}
-        </ul>
+      <div className="p-4 text-sm space-y-3">
+        <div className="text-muted-foreground text-xs">To: U.S. treating physician, clinical pharmacist · Re: {CASE.medication}</div>
+        <div><span className="font-medium">Objection:</span> not shown to be preferred over formulary alternatives (Alvaiz, Doptelet).</div>
+        <ol className="space-y-2">
+          {CRITERIA.map((c, i) => (
+            <li key={c.label} className="text-xs leading-relaxed">
+              <div className="font-medium text-foreground">{i + 1}. {c.label}</div>
+              <div className="text-foreground/75">{rowOf(c).note} <span className="font-mono text-[10px] text-primary">[{rowOf(c).sources.map(src).join(", ")}]</span></div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );

@@ -1,14 +1,16 @@
-import { ArrowUp, Paperclip, RotateCcw } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { ArrowUp, Paperclip, CheckCircle2 } from "lucide-react";
 import { TURNS } from "@/lib/demoScript";
 
-export default function Composer({ step, busy, onSend, onReset }) {
+export default function Composer({ step, busy, onSend }) {
+  const navigate = useNavigate();
   const next = TURNS[step];
   if (!next) {
     return (
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm text-muted-foreground">Case complete.</span>
-        <button onClick={onReset} className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 h-10 text-sm font-medium hover:bg-primary/90">
-          <RotateCcw className="h-4 w-4" /> Replay case
+        <span className="text-sm text-muted-foreground">Case approved.</span>
+        <button onClick={() => navigate({ to: "/dashboard" })} className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 h-10 text-sm font-medium hover:bg-primary/90">
+          <CheckCircle2 className="h-4 w-4" /> Finish
         </button>
       </div>
     );
