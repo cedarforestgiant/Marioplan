@@ -1,5 +1,5 @@
 // Scripted, deterministic case. AI replies are simulated for the demo.
-import { CONNECTIONS } from "@/lib/caseData";
+import { CASE, CONNECTIONS, SOURCES, NEW_SOURCE_IDS } from "@/lib/caseData";
 
 export const INTRO =
   "Hi, I'm Marioplan. When a medication is denied, I help you find the evidence that could strengthen the next request, wherever it lives. Start by sharing the denial letter.";
@@ -7,7 +7,7 @@ export const INTRO =
 export const TURNS = [
   {
     reply: "Here's the denial for my dad's Promacta appeal.",
-    attachments: ["Appeal denial letter.pdf"],
+    attachments: [`PacificCrest_Appeal_Denial_${CASE.denialRef}.pdf`],
     thinking: [
       "Reading denial letter",
       "Identifying the insurer's stated reason",
@@ -16,7 +16,7 @@ export const TURNS = [
     ],
     assistant: [
       {
-        text: "This was the first appeal, written by his specialty pharmacist. The insurer gave one specific reason, which tells us exactly what the next appeal has to answer:",
+        text: "This was the first appeal, written by Priya Nair, PharmD, at UCSF Specialty Pharmacy. The insurer gave one specific reason, which tells us exactly what the next appeal has to answer:",
         card: "objection",
       },
       {
@@ -33,20 +33,20 @@ export const TURNS = [
   },
   {
     reply: "Yes, months of records from his hematologist abroad.",
-    attachments: ["Clinic notes.pdf", "Treatment summary.pdf", "Lab trends.pdf"],
+    attachments: NEW_SOURCE_IDS.map((id) => SOURCES[id].file),
     thinking: [
-      "Reading Clinic notes (Record A)",
-      "Reading Treatment summary (Record B)",
-      "Reading Lab trends (Record C)",
+      "Reading Dr. Molina progress notes (Jan–Apr 2026)",
+      "Reading Dr. Molina treatment summary letter",
+      "Reading Clínica Santa María platelet trend report",
       "Matching records against the 3 open criteria",
     ],
     assistant: [
       {
-        text: "None of these were in the original request. Matched against the plan's criteria, tap a source to see the exact passage:",
+        text: "None of these three reports from Dr. Molina at Clínica Santa María were in the original request. Matched against the plan's criteria, tap a report to see the exact passage:",
         card: "criteriaAfter",
       },
       {
-        text: "All 5 criteria are now documented, including why Promacta is preferred over Alvaiz and Doptelet. Would you like me to generate a brief for his doctor and pharmacist?",
+        text: "All 5 criteria are now documented, including why Promacta is preferred over Alvaiz and Doptelet. Would you like me to generate a brief for Dr. Ruiz and Priya Nair?",
       },
     ],
     update: { status: "All criteria documented", sources: true, criteria: 5 },
@@ -59,12 +59,12 @@ export const TURNS = [
         text: "Here's the brief. It lists each criterion, the supporting evidence and its source. His doctor and pharmacist decide what to use in their own letters.",
         card: "brief",
       },
-      { text: "Let me know once it's been sent to his care team." },
+      { text: `The Level 2 appeal is due ${CASE.appealDeadline}. Let me know once you've sent the brief to Dr. Ruiz and Priya Nair.` },
     ],
     update: { status: "Brief ready", brief: "Ready to send" },
   },
   {
-    reply: "Confirmed, sent to his doctor and pharmacist.",
+    reply: "Confirmed, sent to Dr. Ruiz and Priya.",
     thinking: ["Updating case"],
     assistant: [
       { text: "Thanks. I've marked the brief as sent and will track the appeal. I'll let you know when the insurer decides." },

@@ -17,9 +17,9 @@ export default function HeroFolder() {
         <div className="mt-6 border-l-2 border-amber-300 pl-4 text-[15px] leading-relaxed text-foreground/80 italic">
           “{CASE.insurerQuote}”
         </div>
-        <div className="mt-6 flex gap-2">
-          {["A", "B", "C"].map((r) => (
-            <span key={r} className="font-mono text-[11px] px-2 py-1 rounded border border-dashed border-primary/40 text-primary">Record {r} · unused</span>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {["Dr. Molina notes", "Treatment summary", "Platelet trends"].map((r) => (
+            <span key={r} className="font-mono text-[11px] px-2 py-1 rounded border border-dashed border-primary/40 text-primary">{r} · unused</span>
           ))}
         </div>
       </motion.div>

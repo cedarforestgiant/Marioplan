@@ -1,61 +1,80 @@
-// Demo case content. Simulated sample data based on a real case; details simplified.
+// Demo case content. All names, dates, values and documents are simulated.
 export const CASE = {
   patient: "My dad",
   medication: "Promacta (eltrombopag olamine)",
   tier: "Tier 5 · Specialty · Non-preferred",
+  insurer: "Pacific Crest Health Plan",
+  denialRef: "PCH-2026-114872",
+  denialDate: "Nov 18, 2026",
+  appealDeadline: "Jan 17, 2027",
   insurerQuote:
     "The submitted appeal does not demonstrate why the requested medication is preferred over formulary alternatives.",
+  doctor: "Dr. Elena Ruiz, Hematology, UCSF Health",
+  pharmacist: "Priya Nair, PharmD, UCSF Specialty Pharmacy",
 };
 
 export const CONNECTIONS = ["MyChart · UCSF", "MyChart · John Muir"];
 
-export const RECORDS = [
-  {
-    id: "A",
-    title: "Hematology clinic notes",
-    origin: "Treating hematologist, abroad",
-    years: "Jan–Apr 2026",
+// Every document Marioplan can cite. `abroad` = not part of the original request.
+export const SOURCES = {
+  jmEd: {
+    short: "John Muir ED discharge summary · Oct 2, 2026",
+    origin: "MyChart · John Muir",
+    excerpt: "Isolated thrombocytopenia, history of ITP diagnosed Jan 2026 per patient. On eltrombopag. Refer to hematology.",
+  },
+  ucsfConsult: {
+    short: "UCSF Hematology consult note · Oct 14, 2026",
+    origin: "MyChart · UCSF",
+    excerpt: "Persistent ITP (> 3 months). Platelets 112×10⁹/L on eltrombopag olamine 50 mg. Plan: continue; Dr. E. Ruiz prescribing.",
+  },
+  molinaNotes: {
+    abroad: true,
+    file: "Molina_Progress_Notes_Jan-Apr_2026.pdf",
+    short: "Dr. Molina progress notes · Jan–Apr 2026",
+    origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Feb 2026: prednisone 1 mg/kg, platelets 64 at week 2. Mar: relapse to 22 after taper. IVIG 1 g/kg ×2, response ~10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
   },
-  {
-    id: "B",
-    title: "Treatment summary letter",
-    origin: "Treating hematologist, abroad",
-    years: "Sep 2026",
+  molinaLetter: {
+    abroad: true,
+    file: "Molina_Treatment_Summary_2026-09-12.pdf",
+    short: "Dr. Molina treatment summary letter · Sep 12, 2026",
+    origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Eltrombopag olamine is the preferred agent given failed first-line therapy and a stable response. Recommend continuation without change of formulation or agent.",
   },
-  {
-    id: "C",
-    title: "Lab trend report",
-    origin: "Hospital lab, abroad",
-    years: "Jan–Sep 2026",
-    excerpt: "Baseline platelets 18×10⁹/L (Jan 2026). On eltrombopag: 85–130×10⁹/L across 6 visits.",
+  csmLabs: {
+    abroad: true,
+    file: "CSM_Platelet_Trend_Jan-Sep_2026.pdf",
+    short: "Clínica Santa María platelet trend report · Jan–Sep 2026",
+    origin: "Clinical laboratory, Clínica Santa María (Santiago, Chile)",
+    excerpt: "Baseline platelets 18×10⁹/L (Jan 9, 2026). On eltrombopag: 85–130×10⁹/L across 6 visits (May–Sep 2026).",
   },
-];
+};
+
+export const NEW_SOURCE_IDS = ["molinaNotes", "molinaLetter", "csmLabs"];
 
 // Plan prior authorization criteria (simulated), before and after adding outside records.
 export const CRITERIA = [
   {
     label: "Diagnosis of persistent or chronic ITP (≥ 3 months)",
-    before: { met: true, note: "Persistent ITP documented at ED visit and hematology consult", sources: CONNECTIONS },
+    before: { met: true, note: "Persistent ITP documented by UCSF Hematology; ED visit confirms diagnosis since Jan 2026", sources: ["ucsfConsult", "jmEd"] },
   },
   {
     label: "Prescribed by or in consultation with a hematologist",
-    before: { met: true, note: "Prescriber: UCSF Hematology", sources: ["MyChart · UCSF"] },
+    before: { met: true, note: "Prescriber: Dr. Elena Ruiz, UCSF Hematology", sources: ["ucsfConsult"] },
   },
   {
     label: "Baseline platelets < 30×10⁹/L, or increased bleeding risk",
     before: { met: false, note: "Connected records only show on-treatment counts (95–130×10⁹/L)" },
-    after: { note: "Baseline 18×10⁹/L at diagnosis, Jan 2026", sources: ["C"] },
+    after: { note: "Baseline 18×10⁹/L at diagnosis, Jan 9, 2026", sources: ["csmLabs"] },
   },
   {
     label: "Insufficient response or intolerance to corticosteroids or IVIG",
     before: { met: false, note: "No prior therapy documented" },
     after: {
       note: "Prednisone 1 mg/kg (Feb 2026): rose to 64, relapsed to 22 within 3 weeks of taper. IVIG 1 g/kg ×2 (Mar 2026): response lasted ~10 days.",
-      sources: ["A"],
+      sources: ["molinaNotes"],
     },
   },
   {
@@ -63,7 +82,7 @@ export const CRITERIA = [
     before: { met: false, note: "Not addressed. This is the insurer's stated reason for denial." },
     after: {
       note: "Stable at 85–130×10⁹/L on eltrombopag olamine since Apr 2026. Treating hematologist advises against switching to Alvaiz (different formulation, requires re-titration) or Doptelet (different agent) while response is stable.",
-      sources: ["B", "C"],
+      sources: ["molinaLetter", "csmLabs"],
     },
   },
 ];

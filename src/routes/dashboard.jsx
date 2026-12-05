@@ -10,11 +10,11 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const TIMELINE = [
-  { t: "First appeal denied", d: "Insurer: preference over formulary alternatives not shown" },
+  { t: "Level 1 appeal denied · Nov 18, 2026", d: "Pacific Crest Health Plan: preference over Alvaiz / Doptelet not shown" },
   { t: "Criteria checked", d: "2 of 5 met from MyChart · UCSF and MyChart · John Muir" },
-  { t: "Overseas records added", d: "3 records matched the 3 open criteria" },
-  { t: "Brief sent to care team", d: "Doctor and pharmacist wrote the appeal letters" },
-  { t: "Appeal approved", d: "Coverage granted for Promacta" },
+  { t: "Clínica Santa María reports added", d: "3 reports from Dr. Molina matched the 3 open criteria" },
+  { t: "Brief sent to Dr. Ruiz and Priya Nair, PharmD", d: "They wrote the Level 2 appeal letters" },
+  { t: "Level 2 appeal approved", d: "Coverage granted for Promacta" },
 ];
 
 function Dashboard() {

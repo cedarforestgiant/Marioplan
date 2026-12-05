@@ -1,4 +1,4 @@
-import { CASE, RECORDS, CONNECTIONS } from "@/lib/caseData";
+import { CASE, SOURCES, NEW_SOURCE_IDS, CONNECTIONS } from "@/lib/caseData";
 import { cn } from "@/lib/utils";
 
 function Row({ label, children, on }) {
@@ -28,9 +28,9 @@ export default function CaseFilePanel({ state }) {
           {CONNECTIONS.map((c) => <div key={c} className="text-xs">{c}</div>)}
         </Row>
         <Row label="New sources" on={state.sources}>
-          {RECORDS.map((r) => <div key={r.id} className="text-xs"><span className="font-mono text-primary mr-1">{r.id}</span>{r.title}</div>)}
+          {NEW_SOURCE_IDS.map((id) => <div key={id} className="text-xs">{SOURCES[id].short}</div>)}
         </Row>
-        <Row label="Care team brief" on={!!state.brief}>{state.brief}</Row>
+        <Row label="Care team brief" on={!!state.brief}>{state.brief}<div className="text-xs text-muted-foreground mt-0.5">Appeal due {CASE.appealDeadline}</div></Row>
         <Row label="Outcome" on={state.outcome}>Appeal approved</Row>
       </div>
     </aside>

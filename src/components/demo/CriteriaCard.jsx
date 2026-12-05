@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { CheckCircle2, CircleDashed } from "lucide-react";
-import { CRITERIA, RECORDS } from "@/lib/caseData";
+import { CheckCircle2, CircleDashed, FileText, Globe2 } from "lucide-react";
+import { CRITERIA, SOURCES } from "@/lib/caseData";
 import { cn } from "@/lib/utils";
 
 export default function CriteriaCard({ after }) {
@@ -12,6 +12,7 @@ export default function CriteriaCard({ after }) {
       </div>
       {CRITERIA.map((c, i) => {
         const row = after && c.after ? { met: true, ...c.after, isNew: true } : c.before;
+        const openSrc = open?.i === i ? SOURCES[open.id] : null;
         return (
           <div key={c.label} className={cn("px-4 py-3", row.isNew && "bg-accent/50")}>
             <div className="flex gap-2.5">
@@ -21,28 +22,25 @@ export default function CriteriaCard({ after }) {
                 <p className={cn("text-xs mt-0.5 leading-relaxed", row.met ? "text-foreground/75" : "text-amber-800")}>{row.note}</p>
                 {row.sources && (
                   <div className="mt-1.5 flex flex-wrap gap-1">
-                    {row.sources.map((s) => {
-                      const rec = RECORDS.find((r) => r.id === s);
-                      if (!rec) return <span key={s} className="font-mono text-[10px] rounded border border-border bg-card px-1.5 py-0.5 text-muted-foreground">{s}</span>;
-                      const key = `${i}-${s}`;
+                    {row.sources.map((id) => {
+                      const s = SOURCES[id];
+                      const Icon = s.abroad ? Globe2 : FileText;
                       return (
-                        <button key={s} onClick={() => setOpen(open === key ? null : key)}
-                          className="font-mono text-[10px] rounded border border-primary/30 bg-card px-1.5 py-0.5 text-primary hover:bg-primary hover:text-primary-foreground transition">
-                          Record {s} · abroad
+                        <button key={id} onClick={() => setOpen(open?.i === i && open.id === id ? null : { i, id })}
+                          className={cn("inline-flex items-center gap-1 text-[11px] rounded border bg-card px-1.5 py-0.5 transition",
+                            s.abroad ? "border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
+                          <Icon className="h-3 w-3" />{s.short}
                         </button>
                       );
                     })}
                   </div>
                 )}
-                {open?.startsWith(`${i}-`) && (() => {
-                  const rec = RECORDS.find((r) => r.id === open.split("-")[1]);
-                  return (
-                    <div className="mt-2 rounded-lg bg-card border border-border p-2.5 text-xs">
-                      <div className="text-muted-foreground">{rec.title} · {rec.years}</div>
-                      <p className="mt-1 italic text-foreground/80">“{rec.excerpt}”</p>
-                    </div>
-                  );
-                })()}
+                {openSrc && (
+                  <div className="mt-2 rounded-lg bg-card border border-border p-2.5 text-xs">
+                    <div className="text-muted-foreground">{openSrc.origin}</div>
+                    <p className="mt-1 italic text-foreground/80">“{openSrc.excerpt}”</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
