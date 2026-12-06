@@ -11,7 +11,7 @@ export const NARRATION = [
   "62d0082a6786eba98ec8f67bc2eb11b8_speech.mp3",
   "946c353857ffa24d7b5bedd92cc457b4_speech.mp3",
   null,
-  "13ba6340296aef0d8880e47a504c06b4_speech.mp3",
+  "0a62f2a8b17cb00fc97af47f1997f241_speech.mp3",
 ].map((f) => f && BASE + f);
 
 // Plays the clip for the current scene. afterSpeech(fn) runs fn once the clip has finished.

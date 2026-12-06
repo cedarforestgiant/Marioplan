@@ -20,7 +20,7 @@ const SCENES = [
   { caseId: "epo" },
   { eyebrow: "Coming soon", title: "Ask your own assistant", sub: "Personal assistants like Muse can call Marioplan directly", ms: 3500 },
   { assistants: true },
-  { title: "Marioplan", sub: "Marioplan finds the evidence. Clinicians decide what to use. Insurers decide coverage.", ms: 4500 },
+  { title: "Marioplan", sub: "Find the missing clinical evidence and expertise that could strengthen a coverage request or insurance appeal.", ms: 4500 },
 ];
 
 function Walkthrough() {
