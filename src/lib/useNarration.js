@@ -5,7 +5,7 @@ const CLIPS = {
   pitch: "c4f2f4c50f48359cc02d20905b0ce360_speech.mp3",
   case1: "5d9ace71d8408a66dce9916cc5bb8cbc_speech.mp3",
   case1Flow: "db3078e3d5435280d1a457c12d8c7827_speech.mp3",
-  case2: "315254fbcaf465abd82267db1768cb4e_speech.mp3",
+  case2: "99819e542155600477c2a3a8f6b59776_speech.mp3",
   case2Flow: "1adaa9963c27caa12bec3e101a22c7c9_speech.mp3",
   assistants: "2d778026e779d54644a1af8b97e9a568_speech.mp3",
   closing: "4eb9e6757e9868d8a5988b60b28076dc_speech.mp3",
