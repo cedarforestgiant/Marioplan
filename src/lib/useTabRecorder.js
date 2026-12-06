@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
 
 // Records the current browser tab to a WebM file (Chrome / Edge).
+// prepare() asks for the tab (needs a click); begin() starts recording once the first scene is showing.
 export default function useTabRecorder() {
   const rec = useRef(null);
   const [url, setUrl] = useState(null);
 
-  const start = async () => {
+  const prepare = async () => {
     const stream = await navigator.mediaDevices.getDisplayMedia({
       video: { frameRate: 30, displaySurface: "browser" },
       audio: false,
@@ -20,10 +21,10 @@ export default function useTabRecorder() {
       stream.getTracks().forEach((t) => t.stop());
       setUrl(URL.createObjectURL(new Blob(chunks, { type: "video/webm" })));
     };
-    r.start(1000);
     rec.current = r;
   };
+  const begin = () => rec.current?.state === "inactive" && rec.current.start(1000);
   const stop = () => rec.current?.state === "recording" && rec.current.stop();
 
-  return { start, stop, url, reset: () => setUrl(null) };
+  return { prepare, begin, stop, url, reset: () => setUrl(null) };
 }

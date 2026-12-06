@@ -36,12 +36,14 @@ function Walkthrough() {
     setError(null);
     recorder.reset();
     try {
-      await recorder.start();
+      await recorder.prepare();
     } catch {
       setError("Recording didn't start. Allow screen sharing and choose this tab.");
       return;
     }
-    setTimeout(() => setScene(0), 800);
+    // Show the title card first, then start recording so the panel isn't captured.
+    setScene(0);
+    setTimeout(recorder.begin, 600);
   };
 
   if (scene < 0) return <RecorderPanel url={recorder.url} error={error} onRecord={record} onPreview={() => setScene(0)} />;
