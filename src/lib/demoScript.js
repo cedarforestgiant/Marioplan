@@ -29,7 +29,7 @@ export const TURNS = [
         after: "Are there any additional records to include?",
       },
     ],
-    update: { status: "Denied · 3 criteria undocumented", objection: true, criteria: 2 },
+    update: { status: "3 criteria undocumented", objection: true, criteria: 2 },
   },
   {
     reply: "Yes, months of records from his hematologist abroad.",

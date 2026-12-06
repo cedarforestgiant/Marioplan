@@ -4,7 +4,7 @@ import Thinking from "@/components/demo/Thinking";
 import { INTRO, TURNS } from "@/lib/demoScript";
 
 function Divider({ label }) {
-  return <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground"><span className="h-px flex-1 bg-border" />{label}<span className="h-px flex-1 bg-border" /></div>;
+  return <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{label}<span className="h-px flex-1 bg-border" /></div>;
 }
 
 export default function Thread({ step, pending }) {

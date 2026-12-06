@@ -36,7 +36,7 @@ export default function BriefCard() {
       <div className="p-4 text-sm space-y-3">
         <div className="text-xs text-muted-foreground space-y-0.5">
           <div><span className="text-foreground">To:</span> {CASE.doctor}; {CASE.pharmacist}</div>
-          <div><span className="text-foreground">Re:</span> {CASE.insurer} denial {CASE.denialRef} · {CASE.denialDate}</div>
+          <div><span className="text-foreground">Re:</span> {CASE.insurer} denial {CASE.denialRef} ({CASE.denialDate})</div>
         </div>
         <div><span className="font-medium">Objection:</span> not shown to be preferred over formulary alternatives (Alvaiz, Doptelet).</div>
         <ol className="space-y-2">

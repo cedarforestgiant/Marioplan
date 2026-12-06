@@ -23,20 +23,18 @@ function Home() {
       <main className="mx-auto max-w-6xl px-6">
         <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Case file · Walkthrough</span>
-            <h1 className="mt-5 font-heading text-[2.6rem] sm:text-6xl leading-[1.04] tracking-tight">
+            <h1 className="font-heading text-[2.6rem] sm:text-6xl leading-[1.04] tracking-tight">
               AI care companion for accessing Tier 4 and Tier 5 medications
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
-              When a high-cost medication is denied, we help families find the missing clinical evidence and expertise that
-              could strengthen a coverage request — wherever that information lives.
+              When a high-cost medication is denied, we help families find the missing clinical records and expertise that
+              could strengthen a coverage request and unlock critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link to="/demo"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
                 Try the live demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
-              <span className="text-sm text-muted-foreground">Replay a real appeal · ~2 min</span>
             </div>
           </motion.div>
           <HeroFolder />
@@ -46,7 +44,7 @@ function Home() {
           <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             {HOW.map((s, i) => (
               <li key={s.t} className="flex gap-4">
-                <span className="font-mono text-sm text-primary pt-0.5">0{i + 1}</span>
+                <span className="font-heading text-xl leading-none text-primary">{i + 1}</span>
                 <div>
                   <div className="font-medium">{s.t}</div>
                   <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.d}</div>

@@ -8,7 +8,7 @@ import CaseFilePanel from "@/components/demo/CaseFilePanel";
 import { TURNS } from "@/lib/demoScript";
 
 export const Route = createFileRoute("/demo")({
-  head: () => ({ meta: [{ title: "Live demo · Marioplan" }] }),
+  head: () => ({ meta: [{ title: "Live demo | Marioplan" }] }),
   component: Demo,
 });
 
@@ -49,7 +49,7 @@ function Demo() {
           <header className="flex items-center justify-between px-5 py-3.5 border-b border-border">
             <div>
               <div className="text-sm font-medium">Dad's Promacta appeal</div>
-              <div className="text-xs text-muted-foreground">Sample case · AI replies simulated</div>
+              <div className="text-xs text-muted-foreground">Sample case with simulated AI replies</div>
             </div>
             <button onClick={reset} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
               <RotateCcw className="h-3.5 w-3.5" /> Restart

@@ -17,11 +17,11 @@ export default function Composer({ step, busy, onSend }) {
   }
   return (
     <div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground mb-2">Suggested reply · {step + 1} of {TURNS.length}</div>
+      <div className="text-xs font-medium text-muted-foreground mb-2">Suggested reply ({step + 1} of {TURNS.length})</div>
       <button onClick={onSend} disabled={busy}
         className="w-full flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 text-left hover:border-primary/50 transition disabled:opacity-50">
         {next.attachments && <Paperclip className="h-4 w-4 text-muted-foreground shrink-0" />}
-        <span className="flex-1 text-sm">{next.reply}{next.attachments && <span className="text-muted-foreground"> · {next.attachments.length} file{next.attachments.length > 1 ? "s" : ""}</span>}</span>
+        <span className="flex-1 text-sm">{next.reply}{next.attachments && <span className="text-muted-foreground"> ({next.attachments.length} file{next.attachments.length > 1 ? "s" : ""})</span>}</span>
         <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground grid place-items-center shrink-0"><ArrowUp className="h-4 w-4" /></span>
       </button>
     </div>

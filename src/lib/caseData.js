@@ -2,7 +2,7 @@
 export const CASE = {
   patient: "My dad",
   medication: "Promacta (eltrombopag olamine)",
-  tier: "Tier 5 · Specialty · Non-preferred",
+  tier: "Tier 5 specialty, non-preferred",
   insurer: "Pacific Crest Health Plan",
   denialRef: "PCH-2026-114872",
   denialDate: "Nov 18, 2026",
@@ -13,24 +13,24 @@ export const CASE = {
   pharmacist: "Priya Nair, PharmD, UCSF Specialty Pharmacy",
 };
 
-export const CONNECTIONS = ["MyChart · UCSF", "MyChart · John Muir"];
+export const CONNECTIONS = ["UCSF MyChart", "John Muir MyChart"];
 
 // Every document Marioplan can cite. `abroad` = not part of the original request.
 export const SOURCES = {
   jmEd: {
-    short: "John Muir ED discharge summary · Oct 2, 2026",
-    origin: "MyChart · John Muir",
+    short: "John Muir ED discharge summary, Oct 2, 2026",
+    origin: "John Muir MyChart",
     excerpt: "Isolated thrombocytopenia, history of ITP diagnosed Jan 2026 per patient. On eltrombopag. Refer to hematology.",
   },
   ucsfConsult: {
-    short: "UCSF Hematology consult note · Oct 14, 2026",
-    origin: "MyChart · UCSF",
+    short: "UCSF Hematology consult note, Oct 14, 2026",
+    origin: "UCSF MyChart",
     excerpt: "Persistent ITP (> 3 months). Platelets 112×10⁹/L on eltrombopag olamine 50 mg. Plan: continue; Dr. E. Ruiz prescribing.",
   },
   molinaNotes: {
     abroad: true,
     file: "Molina_Progress_Notes_Jan-Apr_2026.pdf",
-    short: "Dr. Molina progress notes · Jan–Apr 2026",
+    short: "Dr. Molina progress notes, Jan–Apr 2026",
     origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Feb 2026: prednisone 1 mg/kg, platelets 64 at week 2. Mar: relapse to 22 after taper. IVIG 1 g/kg ×2, response ~10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
@@ -38,7 +38,7 @@ export const SOURCES = {
   molinaLetter: {
     abroad: true,
     file: "Molina_Treatment_Summary_2026-09-12.pdf",
-    short: "Dr. Molina treatment summary letter · Sep 12, 2026",
+    short: "Dr. Molina treatment summary letter, Sep 12, 2026",
     origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Eltrombopag olamine is the preferred agent given failed first-line therapy and a stable response. Recommend continuation without change of formulation or agent.",
@@ -46,7 +46,7 @@ export const SOURCES = {
   csmLabs: {
     abroad: true,
     file: "CSM_Platelet_Trend_Jan-Sep_2026.pdf",
-    short: "Clínica Santa María platelet trend report · Jan–Sep 2026",
+    short: "Clínica Santa María platelet trend report, Jan–Sep 2026",
     origin: "Clinical laboratory, Clínica Santa María (Santiago, Chile)",
     excerpt: "Baseline platelets 18×10⁹/L (Jan 9, 2026). On eltrombopag: 85–130×10⁹/L across 6 visits (May–Sep 2026).",
   },

@@ -8,7 +8,7 @@ export default function TopBar() {
           <span className="h-7 w-7 rounded-md bg-primary text-primary-foreground grid place-items-center font-heading text-lg leading-none">M</span>
           <span className="font-heading text-xl tracking-tight">Marioplan</span>
         </Link>
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Hackathon demo</span>
+        <span className="text-sm text-muted-foreground">Hackathon demo</span>
       </div>
     </header>
   );

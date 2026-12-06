@@ -7,8 +7,8 @@ export default function CriteriaCard({ after }) {
   const [open, setOpen] = useState(null);
   return (
     <div className="rounded-xl border border-border bg-background divide-y divide-border">
-      <div className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-        Prior authorization criteria · {after ? "5 of 5" : "2 of 5"} met
+      <div className="px-4 py-2.5 text-xs font-medium text-muted-foreground">
+        Prior authorization criteria: {after ? "5 of 5" : "2 of 5"} met
       </div>
       {CRITERIA.map((c, i) => {
         const row = after && c.after ? { met: true, ...c.after, isNew: true } : c.before;

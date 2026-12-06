@@ -9,17 +9,18 @@ export default function HeroFolder() {
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }}
         className="absolute inset-x-0 top-0 rounded-xl bg-card border border-border shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)] p-7">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Coverage request</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] px-2 py-1 rounded bg-amber-50 text-amber-800 border border-amber-200">Denied · 1st appeal</span>
+          <span className="text-sm font-medium text-muted-foreground">Coverage request</span>
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
         </div>
         <div className="mt-6 font-heading text-3xl tracking-tight">{CASE.medication}</div>
         <div className="mt-1 text-sm text-muted-foreground">{CASE.tier}</div>
         <div className="mt-6 border-l-2 border-amber-300 pl-4 text-[15px] leading-relaxed text-foreground/80 italic">
           “{CASE.insurerQuote}”
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {["Dr. Molina notes", "Treatment summary", "Platelet trends"].map((r) => (
-            <span key={r} className="font-mono text-[11px] px-2 py-1 rounded border border-dashed border-primary/40 text-primary">{r} · unused</span>
+        <div className="mt-6 text-xs text-muted-foreground">Not included in the original request</div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {["Dr. Molina progress notes", "Treatment summary letter", "Platelet trend report"].map((r) => (
+            <span key={r} className="text-xs px-2.5 py-1 rounded-full border border-dashed border-primary/40 text-primary">{r}</span>
           ))}
         </div>
       </motion.div>

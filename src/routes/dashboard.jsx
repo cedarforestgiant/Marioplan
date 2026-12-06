@@ -5,13 +5,13 @@ import CaseFilePanel from "@/components/demo/CaseFilePanel";
 import { FINAL_STATE } from "@/lib/demoScript";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({ meta: [{ title: "Cases · Marioplan" }] }),
+  head: () => ({ meta: [{ title: "Cases | Marioplan" }] }),
   component: Dashboard,
 });
 
 const TIMELINE = [
-  { t: "Level 1 appeal denied · Nov 18, 2026", d: "Pacific Crest Health Plan: preference over Alvaiz / Doptelet not shown" },
-  { t: "Criteria checked", d: "2 of 5 met from MyChart · UCSF and MyChart · John Muir" },
+  { t: "Level 1 appeal denied on Nov 18, 2026", d: "Pacific Crest Health Plan: preference over Alvaiz / Doptelet not shown" },
+  { t: "Criteria checked", d: "2 of 5 met from UCSF and John Muir MyChart records" },
   { t: "Clínica Santa María reports added", d: "3 reports from Dr. Molina matched the 3 open criteria" },
   { t: "Brief sent to Dr. Ruiz and Priya Nair, PharmD", d: "They wrote the Level 2 appeal letters" },
   { t: "Level 2 appeal approved", d: "Coverage granted for Promacta" },
@@ -28,7 +28,7 @@ function Dashboard() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="font-medium">Dad's Promacta appeal</div>
-                <div className="text-xs text-muted-foreground mt-0.5">Prior authorization appeal · 5 of 5 criteria documented</div>
+                <div className="text-xs text-muted-foreground mt-0.5">Prior authorization appeal, 5 of 5 criteria documented</div>
               </div>
               <Link to="/demo" className="inline-flex items-center gap-1.5 text-xs rounded-full border border-border px-3 py-1.5 hover:bg-secondary shrink-0">
                 <MessageSquare className="h-3.5 w-3.5" /> Open conversation
