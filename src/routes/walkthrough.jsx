@@ -14,11 +14,11 @@ export const Route = createFileRoute("/walkthrough")({
 
 const SCENES = [
   { title: "Marioplan", sub: "AI care companion for accessing Tier 4 and Tier 5 medications", ms: 4000 },
-  { eyebrow: "Case 1", title: "Promacta, denied", sub: "Finding the records abroad that answer the insurer's objection", ms: 3500 },
+  { eyebrow: "Case 1", title: "Promacta, denied", sub: "Finding the records abroad that answer the insurer's objection", ms: 3000, overlap: true },
   { caseId: "promacta" },
-  { eyebrow: "Case 2", title: "Mircera, denied", sub: "When one AI model declines, switch to one built for medical documents", ms: 3500 },
+  { eyebrow: "Case 2", title: "Mircera, denied", sub: "When one AI model declines, switch to one built for medical documents", ms: 3000, overlap: true },
   { caseId: "epo" },
-  { eyebrow: "Coming soon", title: "Ask your own assistant", sub: "Personal assistants like Muse can call Marioplan directly", ms: 3500 },
+  { eyebrow: "Coming soon", title: "Ask your own assistant", sub: "Personal assistants like Muse can call Marioplan directly", ms: 3000, overlap: true },
   { assistants: true },
   { title: "Marioplan", sub: "Find the missing clinical evidence and expertise that could strengthen a coverage request or insurance appeal.", ms: 4500 },
 ];
@@ -29,12 +29,14 @@ function Walkthrough() {
   const [error, setError] = useState(null);
   const { afterSpeech } = useNarration(scene);
 
-  // Advance only once the current scene's narration has finished.
-  const next = () => afterSpeech(() => setScene((s) => {
+  const advance = () => setScene((s) => {
     if (s + 1 < SCENES.length) return s + 1;
     recorder.stop();
     return -1;
-  }));
+  });
+  // Case title cards move on right away and the narration continues over the product flow;
+  // every other scene waits for the narration to finish.
+  const next = () => (SCENES[scene]?.overlap ? advance() : afterSpeech(advance));
   const record = async () => {
     setError(null);
     recorder.reset();
