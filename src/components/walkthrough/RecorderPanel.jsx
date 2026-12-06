@@ -8,7 +8,7 @@ export default function RecorderPanel({ url, error, onRecord, onPreview }) {
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           {url
             ? "Download the video and upload it to YouTube. It's a WebM file, which YouTube accepts."
-            : "Plays the Promacta case, the Mircera case and the assistant page by itself, in under 2 minutes. When your browser asks, choose this tab. For a sharp video, make the window full screen first."}
+            : "Plays the Promacta case, the Mircera case and the assistant page by itself, with spoken narration. When your browser asks, choose this tab and keep \"Also share tab audio\" turned on. For a sharp video, make the window full screen first."}
         </p>
         {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
@@ -32,7 +32,7 @@ export default function RecorderPanel({ url, error, onRecord, onPreview }) {
             </>
           )}
         </div>
-        <p className="mt-5 text-xs text-muted-foreground">Works in Chrome or Edge on a computer. The video has no sound, so you can add narration or music on YouTube.</p>
+        <p className="mt-5 text-xs text-muted-foreground">Works in Chrome or Edge on a computer. Turn your volume on so you can hear the narration while it records.</p>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import AssistantsLanding from "@/components/assistants/AssistantsLanding";
 import TitleCard from "@/components/walkthrough/TitleCard";
 import RecorderPanel from "@/components/walkthrough/RecorderPanel";
 import useTabRecorder from "@/lib/useTabRecorder";
+import useNarration from "@/lib/useNarration";
 
 export const Route = createFileRoute("/walkthrough")({
   head: () => ({ meta: [{ title: "Walkthrough video | Marioplan" }] }),
@@ -26,12 +27,14 @@ function Walkthrough() {
   const recorder = useTabRecorder();
   const [scene, setScene] = useState(-1);
   const [error, setError] = useState(null);
+  const { afterSpeech } = useNarration(scene);
 
-  const next = () => setScene((s) => {
+  // Advance only once the current scene's narration has finished.
+  const next = () => afterSpeech(() => setScene((s) => {
     if (s + 1 < SCENES.length) return s + 1;
     recorder.stop();
     return -1;
-  });
+  }));
   const record = async () => {
     setError(null);
     recorder.reset();

@@ -9,11 +9,11 @@ export default function useTabRecorder() {
   const prepare = async () => {
     const stream = await navigator.mediaDevices.getDisplayMedia({
       video: { frameRate: 30, displaySurface: "browser" },
-      audio: false,
+      audio: true,
       preferCurrentTab: true,
       selfBrowserSurface: "include",
     });
-    const type = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+    const type = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus") ? "video/webm;codecs=vp9,opus" : "video/webm";
     const chunks = [];
     const r = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8_000_000 });
     r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
