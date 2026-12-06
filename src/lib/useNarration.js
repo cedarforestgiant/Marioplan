@@ -2,13 +2,13 @@ import { useEffect, useRef } from "react";
 
 const BASE = "https://media.base44.com/files/public/6b1496c3c636faf3cc49156a/";
 const CLIPS = {
-  pitch: "cdd5b9a43efede5bec311bd263ac1b44_speech.mp3",
-  case1: "da623c5bfd24bbaef80bf93cd0fff8c1_speech.mp3",
-  case1Flow: "d2c5ca2efc7ce9234383598c9542b2b4_speech.mp3",
-  case2: "cede0fb9ff952093a1927eaa104c6dfd_speech.mp3",
-  case2Flow: "62d0082a6786eba98ec8f67bc2eb11b8_speech.mp3",
-  assistants: "946c353857ffa24d7b5bedd92cc457b4_speech.mp3",
-  closing: "0a62f2a8b17cb00fc97af47f1997f241_speech.mp3",
+  pitch: "c4f2f4c50f48359cc02d20905b0ce360_speech.mp3",
+  case1: "5d9ace71d8408a66dce9916cc5bb8cbc_speech.mp3",
+  case1Flow: "db3078e3d5435280d1a457c12d8c7827_speech.mp3",
+  case2: "315254fbcaf465abd82267db1768cb4e_speech.mp3",
+  case2Flow: "1adaa9963c27caa12bec3e101a22c7c9_speech.mp3",
+  assistants: "2d778026e779d54644a1af8b97e9a568_speech.mp3",
+  closing: "4eb9e6757e9868d8a5988b60b28076dc_speech.mp3",
 };
 
 // Clips started at each walkthrough scene. They play back to back and keep going into the next scenes.
