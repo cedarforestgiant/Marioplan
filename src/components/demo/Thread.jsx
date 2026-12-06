@@ -1,18 +1,17 @@
 import { Fragment } from "react";
 import { UserMessage, AssistantMessage } from "@/components/demo/Message";
 import Thinking from "@/components/demo/Thinking";
-import { INTRO, TURNS } from "@/lib/demoScript";
 
 function Divider({ label }) {
   return <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{label}<span className="h-px flex-1 bg-border" /></div>;
 }
 
-export default function Thread({ step, pending }) {
-  const p = pending ? TURNS[pending.i] : null;
+export default function Thread({ intro, turns, step, pending }) {
+  const p = pending ? turns[pending.i] : null;
   return (
     <div className="space-y-6">
-      <AssistantMessage text={INTRO} />
-      {TURNS.slice(0, step).map((t, i) => (
+      <AssistantMessage text={intro} />
+      {turns.slice(0, step).map((t, i) => (
         <Fragment key={i}>
           {t.divider && <Divider label={t.divider} />}
           <UserMessage text={t.reply} attachments={t.attachments} />

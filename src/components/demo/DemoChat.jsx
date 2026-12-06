@@ -1,22 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import Thread from "@/components/demo/Thread";
 import Composer from "@/components/demo/Composer";
 import CaseFilePanel from "@/components/demo/CaseFilePanel";
-import { TURNS } from "@/lib/demoScript";
-
-export const Route = createFileRoute("/demo")({
-  head: () => ({ meta: [{ title: "Live demo | Marioplan" }] }),
-  component: Demo,
-});
+import CaseSwitcher from "@/components/demo/CaseSwitcher";
+import { CASES } from "@/lib/cases";
 
 const STEP_MS = 900;
 
-function Demo() {
+export default function DemoChat({ caseId }) {
+  const c = CASES[caseId];
   const [step, setStep] = useState(0);
   const [pending, setPending] = useState(null);
+  const [model, setModel] = useState("astro");
   const timers = useRef([]);
   const threadRef = useRef(null);
 
@@ -28,7 +25,7 @@ function Demo() {
 
   const send = () => {
     const i = step;
-    const t = TURNS[i];
+    const t = c.turns[i];
     setPending({ i, s: 0 });
     t.thinking.forEach((_, k) => k > 0 && timers.current.push(setTimeout(() => setPending({ i, s: k }), k * STEP_MS)));
     timers.current.push(setTimeout(() => { setPending(null); setStep(i + 1); }, t.thinking.length * STEP_MS + 300));
@@ -38,8 +35,9 @@ function Demo() {
     timers.current = [];
     setPending(null);
     setStep(0);
+    setModel("astro");
   };
-  const caseState = Object.assign({}, ...TURNS.slice(0, step).map((t) => t.update || {}));
+  const caseState = Object.assign({}, ...c.turns.slice(0, step).map((t) => t.update || {}));
 
   return (
     <div className="min-h-screen">
@@ -48,7 +46,7 @@ function Demo() {
         <section className="flex flex-col rounded-2xl border border-border bg-card h-[calc(100vh-7.5rem)] min-h-[520px]">
           <header className="flex items-center justify-between px-5 py-3.5 border-b border-border">
             <div>
-              <div className="text-sm font-medium">Dad's Promacta appeal</div>
+              <div className="text-sm font-medium">{c.title}</div>
               <div className="text-xs text-muted-foreground">Sample case with simulated AI replies</div>
             </div>
             <button onClick={reset} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
@@ -56,13 +54,16 @@ function Demo() {
             </button>
           </header>
           <div ref={threadRef} className="flex-1 overflow-y-auto px-5 py-6">
-            <Thread step={step} pending={pending} />
+            <Thread intro={c.intro} turns={c.turns} step={step} pending={pending} />
           </div>
           <div className="border-t border-border p-4">
-            <Composer step={step} busy={!!pending} onSend={send} />
+            <Composer turns={c.turns} step={step} busy={!!pending} onSend={send} model={model} onModel={setModel} endText={c.endText} finish={c.finish} />
           </div>
         </section>
-        <CaseFilePanel state={caseState} />
+        <div className="space-y-4">
+          <CaseSwitcher active={caseId} />
+          <CaseFilePanel caseId={caseId} state={caseState} />
+        </div>
       </main>
     </div>
   );

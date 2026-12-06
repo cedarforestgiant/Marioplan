@@ -21,7 +21,7 @@ export const TURNS = [
       },
       {
         text: "Here are the plan's prior authorization requirements for Promacta, checked against what's documented so far. 2 of 5 are met.",
-        card: "criteriaBefore",
+        card: "criteria",
       },
       {
         text: "We have looked at your connected records:",
@@ -43,7 +43,8 @@ export const TURNS = [
     assistant: [
       {
         text: "None of these three reports from Dr. Molina at Clínica Santa María were in the original request. Matched against the plan's criteria, tap a report to see the exact passage:",
-        card: "criteriaAfter",
+        card: "criteria",
+        cardProps: { after: true },
       },
       {
         text: "All 5 criteria are now documented, including why Promacta is preferred over Alvaiz and Doptelet. Would you like me to generate a brief for Dr. Ruiz and Priya Nair?",

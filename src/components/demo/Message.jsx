@@ -4,13 +4,16 @@ import ObjectionCard from "@/components/demo/ObjectionCard";
 import CriteriaCard from "@/components/demo/CriteriaCard";
 import BriefCard from "@/components/demo/BriefCard";
 import OutcomeCard from "@/components/demo/OutcomeCard";
+import RefusalCard from "@/components/demo/RefusalCard";
+import ModelLogo from "@/components/demo/ModelLogo";
+import { modelById } from "@/lib/models";
 
 const CARDS = {
   objection: ObjectionCard,
-  criteriaBefore: () => <CriteriaCard />,
-  criteriaAfter: () => <CriteriaCard after />,
+  criteria: CriteriaCard,
   brief: BriefCard,
   outcome: OutcomeCard,
+  refusal: RefusalCard,
 };
 
 export function Avatar({ hidden }) {
@@ -32,12 +35,17 @@ export function UserMessage({ text, attachments }) {
   );
 }
 
-export function AssistantMessage({ text, card, chips, after, delay = 0, hideAvatar }) {
+export function AssistantMessage({ text, card, cardProps, chips, after, by, delay = 0, hideAvatar }) {
   const Card = card ? CARDS[card] : null;
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay }} className="flex gap-3">
       <Avatar hidden={hideAvatar} />
       <div className="flex-1 min-w-0 max-w-[92%] space-y-3">
+        {by && (
+          <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground pt-1.5">
+            <ModelLogo id={by} className="h-3.5 w-3.5" /> {modelById(by).name}
+          </div>
+        )}
         <p className="text-sm leading-relaxed text-foreground/90 pt-1">{text}</p>
         {chips && (
           <div className="flex flex-wrap gap-1.5">
@@ -49,7 +57,7 @@ export function AssistantMessage({ text, card, chips, after, delay = 0, hideAvat
           </div>
         )}
         {after && <p className="text-sm leading-relaxed text-foreground/90">{after}</p>}
-        {Card && <Card />}
+        {Card && <Card {...cardProps} />}
       </div>
     </motion.div>
   );

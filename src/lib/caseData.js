@@ -11,6 +11,9 @@ export const CASE = {
     "The submitted appeal does not demonstrate why the requested medication is preferred over formulary alternatives.",
   doctor: "Dr. Elena Ruiz, Hematology, UCSF Health",
   pharmacist: "Priya Nair, PharmD, UCSF Specialty Pharmacy",
+  objectionShort: "Not shown to be preferred over formulary alternatives (Alvaiz, Doptelet).",
+  reviewNote: "the 3 attached Clínica Santa María reports",
+  appealType: "Level 2 appeal / formulary exception request",
 };
 
 export const CONNECTIONS = ["UCSF MyChart", "John Muir MyChart"];

@@ -3,16 +3,17 @@ import { CheckCircle2, CircleDashed, FileText, Globe2 } from "lucide-react";
 import { CRITERIA, SOURCES } from "@/lib/caseData";
 import { cn } from "@/lib/utils";
 
-export default function CriteriaCard({ after }) {
+export default function CriteriaCard({ after, criteria = CRITERIA, sources = SOURCES }) {
   const [open, setOpen] = useState(null);
+  const met = criteria.filter((c) => (after && c.after) || c.before.met).length;
   return (
     <div className="rounded-xl border border-border bg-background divide-y divide-border">
       <div className="px-4 py-2.5 text-xs font-medium text-muted-foreground">
-        Prior authorization criteria: {after ? "5 of 5" : "2 of 5"} met
+        Prior authorization criteria: {met} of {criteria.length} met
       </div>
-      {CRITERIA.map((c, i) => {
+      {criteria.map((c, i) => {
         const row = after && c.after ? { met: true, ...c.after, isNew: true } : c.before;
-        const openSrc = open?.i === i ? SOURCES[open.id] : null;
+        const openSrc = open?.i === i ? sources[open.id] : null;
         return (
           <div key={c.label} className={cn("px-4 py-3", row.isNew && "bg-accent/50")}>
             <div className="flex gap-2.5">
@@ -23,7 +24,7 @@ export default function CriteriaCard({ after }) {
                 {row.sources && (
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {row.sources.map((id) => {
-                      const s = SOURCES[id];
+                      const s = sources[id];
                       const Icon = s.abroad ? Globe2 : FileText;
                       return (
                         <button key={id} onClick={() => setOpen(open?.i === i && open.id === id ? null : { i, id })}
