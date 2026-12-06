@@ -6,11 +6,20 @@ import { MUSE_FRAMES } from "@/lib/museScript";
 const FRAME_MS = 1700;
 
 // A simulated walkthrough "video": scripted frames played on a timer.
-export default function MuseVideo() {
+export default function MuseVideo({ autoplay, onDone }) {
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(false);
   const bodyRef = useRef(null);
   const done = shown >= MUSE_FRAMES.length;
+
+  useEffect(() => {
+    if (autoplay) setPlaying(true);
+  }, [autoplay]);
+  useEffect(() => {
+    if (!done || !onDone) return;
+    const t = setTimeout(onDone, 3500);
+    return () => clearTimeout(t);
+  }, [done]);
 
   useEffect(() => {
     if (!playing || done) return setPlaying(false);
@@ -34,7 +43,7 @@ export default function MuseVideo() {
         {MUSE_FRAMES.slice(0, shown).map((f, i) => <MuseFrame key={i} f={f} />)}
       </div>
       <div className="h-1 bg-white/10"><div className="h-full bg-primary transition-all duration-500" style={{ width: `${(shown / MUSE_FRAMES.length) * 100}%` }} /></div>
-      {!playing && (
+      {!playing && !(autoplay && done) && (
         <button onClick={play} className="absolute inset-0 grid place-items-center bg-slate-900/40 group" aria-label={done ? "Replay video" : "Play video"}>
           <span className="h-16 w-16 rounded-full bg-primary text-primary-foreground grid place-items-center shadow-lg transition group-hover:scale-105">
             {done ? <RotateCcw className="h-6 w-6" /> : <Play className="h-6 w-6 ml-1" />}

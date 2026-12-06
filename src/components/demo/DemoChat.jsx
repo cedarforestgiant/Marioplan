@@ -9,7 +9,7 @@ import { CASES } from "@/lib/cases";
 
 const STEP_MS = 900;
 
-export default function DemoChat({ caseId }) {
+export default function DemoChat({ caseId, autoplay, onDone }) {
   const c = CASES[caseId];
   const [step, setStep] = useState(0);
   const [pending, setPending] = useState(null);
@@ -37,6 +37,18 @@ export default function DemoChat({ caseId }) {
     setStep(0);
     setModel("astro");
   };
+  // Walkthrough mode: plays the script by itself, switching models when a turn needs it.
+  useEffect(() => {
+    if (!autoplay || pending) return;
+    const next = c.turns[step];
+    const t = !next
+      ? setTimeout(onDone, 4000)
+      : next.needsModel && model !== next.needsModel
+        ? setTimeout(() => setModel(next.needsModel), 2500)
+        : setTimeout(send, step === 0 || next.needsModel ? 1500 : 4500);
+    return () => clearTimeout(t);
+  }, [autoplay, step, pending, model]);
+
   const caseState = Object.assign({}, ...c.turns.slice(0, step).map((t) => t.update || {}));
 
   return (
