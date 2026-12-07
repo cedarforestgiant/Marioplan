@@ -3,11 +3,11 @@ import { CASE } from "@/lib/caseData";
 
 export default function HeroFolder() {
   return (
-    <div className="relative h-[340px] sm:h-[380px]">
+    <div className="relative pb-8">
       <motion.div initial={{ opacity: 0, y: 20, rotate: -4 }} animate={{ opacity: 1, y: 0, rotate: -4 }} transition={{ delay: 0.2, duration: 0.7 }}
-        className="absolute inset-x-6 top-8 h-72 rounded-xl bg-secondary border border-border" />
+        className="absolute inset-x-6 top-8 bottom-0 rounded-xl bg-secondary border border-border" />
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }}
-        className="absolute inset-x-0 top-0 rounded-xl bg-card border border-border shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)] p-7">
+        className="relative rounded-xl bg-card border border-border shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)] p-7">
         <div className="flex items-start justify-between gap-3">
           <span className="text-sm font-medium text-muted-foreground">Sample case: male, 68 years old diagnosed with MDS</span>
           <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
