@@ -8,7 +8,7 @@ import { SAFETY } from "@/lib/caseData";
 const HOW = [
   { t: "Read the denial", d: "Marioplan pinpoints what the insurer flagged and traces the gaps in the case behind it." },
   { t: "Find potential answers", d: "Marioplan checks each flagged item against the rules that apply: Medicare coverage policies, the insurer's prior authorization criteria and formulary exception rules." },
-  { t: "Work through the patient's preferred approach", d: "Marioplan helps you and your caregivers fill the gaps: add your overseas health records, connect with specialists and identify what sets your case apart, so you can justify access to the treatment that's best for you." },
+  { t: "Work through the patient's preferred approach", d: "Marioplan follows the pathway you prefer and helps you gather just what it needs, such as overseas records or a specialist's opinion, to justify access to the treatment that's best for you." },
   { t: "Brief your care team", d: "Marioplan gives you clear, sourced talking points to hand to your doctors and pharmacists, so they can submit a stronger appeal for your medication." },
 ];
 
