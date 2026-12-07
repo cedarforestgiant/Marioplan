@@ -20,7 +20,7 @@ export default function HeroFolder() {
           </div>
           <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
         </div>
-        <div className="mt-5 text-sm text-muted-foreground">Original request submitted with:</div>
+        <div className="mt-5 text-sm text-muted-foreground">Original request submitted with supporting patient records from:</div>
         <div className="mt-2 flex flex-wrap gap-2">
           {["MyChart UCSF", "MyChart John Muir"].map((r) => (
             <span key={r} className="inline-flex items-center gap-1.5 text-sm px-3 py-1 rounded-full bg-secondary border border-border">
