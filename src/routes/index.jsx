@@ -9,7 +9,7 @@ const HOW = [
   { t: "Read the denial", d: "Marioplan pinpoints what the insurer flagged and traces the gaps in the case behind it." },
   { t: "Find potential answers", d: "Marioplan checks each flagged item against the rules that apply: Medicare coverage policies, the insurer's prior authorization criteria and formulary exception rules." },
   { t: "Work through the patient's preferred approach", d: "Marioplan helps you and your caregivers fill the gaps: add your overseas health records, connect with specialists and identify what sets your case apart, so you can justify access to the treatment that's best for you." },
-  { t: "Brief your care team", d: "You get clear, sourced wording to share with your doctors and pharmacists, ready for their letters and requests. They decide what to use." },
+  { t: "Brief your care team", d: "Marioplan gives you clear, sourced talking points to hand to your doctors and pharmacists, so they can submit a stronger appeal for your medication." },
 ];
 
 export const Route = createFileRoute("/")({
