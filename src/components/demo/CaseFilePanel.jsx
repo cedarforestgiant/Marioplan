@@ -23,7 +23,6 @@ export default function CaseFilePanel({ caseId = "promacta", state }) {
         {state.status || "Request denied"}
       </span>
       <div className="mt-4">
-        {panel.showModel && <Row label="AI model" on={!!state.model}>{state.model}</Row>}
         <Row label="Objection" on={state.objection}>{panel.objection}</Row>
         <Row label="PA criteria" on={!!state.criteria}>{state.criteria} of {panel.total} documented</Row>
         <Row label="Connected records" on={!!state.criteria}>

@@ -39,7 +39,6 @@ export const CASES = {
       total: 3,
       connections: ["UCSF MyChart"],
       newSources: EPO_NEW_SOURCE_IDS.map((id) => EPO_SOURCES[id].short),
-      showModel: true,
     },
   },
 };

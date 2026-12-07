@@ -24,7 +24,6 @@ export const EPO_TURNS = [
     attachments: [`PacificCrest_Denial_${EPO_CASE.denialRef}.pdf`],
     thinking: REFUSAL_THINKING,
     assistant: [refusal("astro")],
-    update: { model: "Astro declined the request" },
   },
   {
     // Sent with any other model, this turn repeats the refusal from that model instead of advancing.
@@ -42,7 +41,7 @@ export const EPO_TURNS = [
       { text: "Checked against what's in his UCSF MyChart records, 1 of 3 criteria is met.", card: "criteria", cardProps: data },
       { text: "Does he have records from before he moved, showing a trial of Retacrit or another epoetin alfa?" },
     ],
-    update: { status: "2 criteria undocumented", model: "Switched to Ablit", objection: true, criteria: 1 },
+    update: { status: "2 criteria undocumented", objection: true, criteria: 1 },
   },
   {
     reply: "Yes, his nephrologist in Chile tried epoetin alfa first.",
