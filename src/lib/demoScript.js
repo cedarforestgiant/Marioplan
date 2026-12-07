@@ -57,7 +57,7 @@ export const TURNS = [
     thinking: ["Organizing evidence by criterion", "Drafting care team brief"],
     assistant: [
       {
-        text: "Here's the brief. It lists each criterion, the supporting evidence and its source. His doctor and pharmacist decide what to use in their own letters.",
+        text: "Here's the brief, with each criterion, its evidence and the source. Review it, then send it to your dad's doctor and pharmacist to strengthen his appeal.",
         card: "brief",
       },
       { text: `The Level 2 appeal is due ${CASE.appealDeadline}. Let me know once you've sent the brief to Dr. Ruiz and Priya Nair.` },

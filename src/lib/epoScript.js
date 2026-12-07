@@ -62,7 +62,7 @@ export const EPO_TURNS = [
     reply: "Yes, generate the brief.",
     thinking: ["Organizing evidence by criterion", "Drafting care team brief"],
     assistant: [
-      { by: "ablit", text: "Here's the brief. Dr. Cho and Priya decide what to use in their own appeal letters.", card: "brief", cardProps: { kase: EPO_CASE, ...data } },
+      { by: "ablit", text: "Here's the brief. Review it, then send it to Dr. Cho and Priya to strengthen your dad's appeal.", card: "brief", cardProps: { kase: EPO_CASE, ...data } },
     ],
     update: { status: "Brief ready", brief: "Ready to send" },
   },
