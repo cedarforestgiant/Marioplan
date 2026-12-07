@@ -20,7 +20,6 @@ export default function Composer({ turns, step, busy, onSend, model, onModel, en
   }
   return (
     <div>
-      <div className="text-xs font-medium text-muted-foreground mb-2">Suggested reply ({step + 1} of {turns.length})</div>
       <div className="flex items-center gap-2">
         <ModelPicker value={model} onChange={onModel} />
         <button onClick={onSend} disabled={busy}
