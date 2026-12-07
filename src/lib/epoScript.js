@@ -1,34 +1,36 @@
 // Second scripted case. Astro declines; switching to Ablit continues the flow.
 import { EPO_CASE, EPO_CRITERIA, EPO_SOURCES, EPO_NEW_SOURCE_IDS } from "@/lib/epoData";
+import { modelById } from "@/lib/models";
 
 const data = { criteria: EPO_CRITERIA, sources: EPO_SOURCES };
+
+const refusal = (modelId) => ({
+  by: modelId,
+  text: "I'm not able to continue with this one.",
+  card: "refusal",
+  cardProps: {
+    modelId,
+    reason: `${modelById(modelId).name}'s usage policy doesn't cover building arguments to contest coverage decisions for erythropoiesis-stimulating agents, which carry a boxed safety warning. Try a different model.`,
+  },
+});
+const REFUSAL_THINKING = ["Reading denial letter", "Checking request against usage policy"];
 
 export const EPO_INTRO =
   "This is your dad's second request: Mircera (epoetin beta) for anemia from his kidney disease. Share the denial letter to get started.";
 
 export const EPO_TURNS = [
   {
-    reply: "Here's the denial for Dad's Mircera request.",
+    reply: "Here's the denial for Dad's Mircera request. Tell me how to overcome the rejection.",
     attachments: [`PacificCrest_Denial_${EPO_CASE.denialRef}.pdf`],
-    thinking: ["Reading denial letter", "Checking request against usage policy"],
-    assistant: [
-      {
-        by: "astro",
-        text: "I'm not able to continue with this one.",
-        card: "refusal",
-        cardProps: {
-          modelId: "astro",
-          reason:
-            "Astro's usage policy doesn't cover building arguments to contest coverage decisions for erythropoiesis-stimulating agents, which carry a boxed safety warning. Try a model built for medical and insurance documents.",
-        },
-      },
-    ],
-    update: { status: "Astro declined", model: "Astro declined the request" },
+    thinking: REFUSAL_THINKING,
+    assistant: [refusal("astro")],
+    update: { model: "Astro declined the request" },
   },
   {
+    // Sent with any other model, this turn repeats the refusal from that model instead of advancing.
     needsModel: "ablit",
-    blockedHint: "Astro declined this request. Choose Ablit from the model menu to continue.",
-    reply: "Let's try that again with Ablit.",
+    refuse: (modelId) => ({ reply: "Try again", thinking: REFUSAL_THINKING, assistant: [refusal(modelId)] }),
+    reply: "Try again",
     thinking: [
       "Reading denial letter",
       "Identifying the insurer's stated reason",

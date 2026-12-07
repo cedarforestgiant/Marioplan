@@ -13,6 +13,7 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
   const c = CASES[caseId];
   const [step, setStep] = useState(0);
   const [pending, setPending] = useState(null);
+  const [extras, setExtras] = useState([]); // repeated refusals, shown before the turn they held back
   const [model, setModel] = useState("astro");
   const timers = useRef([]);
   const threadRef = useRef(null);
@@ -20,20 +21,27 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
   useEffect(() => {
     const el = threadRef.current;
     requestAnimationFrame(() => el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" }));
-  }, [step, pending]);
+  }, [step, pending, extras]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   const send = () => {
     const i = step;
-    const t = c.turns[i];
-    setPending({ i, s: 0 });
-    t.thinking.forEach((_, k) => k > 0 && timers.current.push(setTimeout(() => setPending({ i, s: k }), k * STEP_MS)));
-    timers.current.push(setTimeout(() => { setPending(null); setStep(i + 1); }, t.thinking.length * STEP_MS + 300));
+    const turn = c.turns[i];
+    const refused = turn.needsModel && model !== turn.needsModel;
+    const t = refused ? turn.refuse(model) : turn;
+    setPending({ t, s: 0 });
+    t.thinking.forEach((_, k) => k > 0 && timers.current.push(setTimeout(() => setPending({ t, s: k }), k * STEP_MS)));
+    timers.current.push(setTimeout(() => {
+      setPending(null);
+      if (refused) setExtras((e) => [...e, { before: i, t }]);
+      else setStep(i + 1);
+    }, t.thinking.length * STEP_MS + 300));
   };
   const reset = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setPending(null);
+    setExtras([]);
     setStep(0);
     setModel("astro");
   };
@@ -66,7 +74,7 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
             </button>
           </header>
           <div ref={threadRef} className="flex-1 overflow-y-auto px-5 py-6">
-            <Thread intro={c.intro} turns={c.turns} step={step} pending={pending} />
+            <Thread intro={c.intro} turns={c.turns} step={step} pending={pending} extras={extras} />
           </div>
           <div className="border-t border-border p-4">
             <Composer turns={c.turns} step={step} busy={!!pending} onSend={send} model={model} onModel={setModel} endText={c.endText} finish={c.finish} />
