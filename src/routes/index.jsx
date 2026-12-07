@@ -6,10 +6,10 @@ import HeroFolder from "@/components/HeroFolder";
 import { SAFETY } from "@/lib/caseData";
 
 const HOW = [
-  { t: "Read the denial", d: "Marioplan pinpoints the issues flagged by the insurer and traces the underlying issues in the case." },
-  { t: "Find potential answers", d: "Marioplan finds the established framework to resolve the flagged items and underlying issues." },
-  { t: "Work through the patient's preferred approach", d: "Marioplan works with patients and caregivers to fill in the gaps: find missing data from their overseas health records, connect with specialized care providers, and understand the exceptional aspects of the patient's case to justify access to their best solutions." },
-  { t: "Brief the care team", d: "Doctors and pharmacists get a cited brief with clear, suggested next steps to use in their own letters and requests. Final decisions stay with them." },
+  { t: "Read the denial", d: "Marioplan pinpoints what the insurer flagged and traces the gaps in the case behind it." },
+  { t: "Find potential answers", d: "Marioplan checks each flagged item against the rules that apply: Medicare coverage policies, the insurer's prior authorization criteria and formulary exception rules." },
+  { t: "Work through the patient's preferred approach", d: "Together with you and your caregivers, Marioplan fills the gaps: overseas health records, specialist input and what makes your case exceptional." },
+  { t: "Brief your care team", d: "You get clear, sourced wording to share with your doctors and pharmacists, ready for their letters and requests. They decide what to use." },
 ];
 
 export const Route = createFileRoute("/")({
