@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
 import { SAFETY } from "@/lib/caseData";
@@ -32,10 +31,10 @@ function Home() {
               could strengthen a coverage request and unlock critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/demo"
-                className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
-                Try the live demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </Link>
+              <button type="button" disabled
+                className="inline-flex items-center rounded-full bg-muted text-muted-foreground border border-border px-6 h-12 text-[15px] font-medium cursor-not-allowed">
+                Coming soon
+              </button>
             </div>
           </motion.div>
           <HeroFolder />
