@@ -54,8 +54,8 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
   return (
     <div className="min-h-screen">
       <TopBar />
-      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 grid md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-5">
-        <section className="flex flex-col rounded-2xl border border-border bg-card h-[calc(100vh-7.5rem)] min-h-[520px]">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 py-6 grid md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[minmax(0,1fr)_300px] gap-5">
+        <section className="min-w-0 flex flex-col rounded-2xl border border-border bg-card h-[calc(100vh-7.5rem)] min-h-[520px]">
           <header className="flex items-center justify-between px-5 py-3.5 border-b border-border">
             <div>
               <div className="text-sm font-medium">{c.title}</div>
