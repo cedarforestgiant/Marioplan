@@ -6,9 +6,10 @@ import HeroFolder from "@/components/HeroFolder";
 import { SAFETY } from "@/lib/caseData";
 
 const HOW = [
-  { t: "Read the denial", d: "Marioplan pinpoints the exact question the insurer says is unanswered." },
-  { t: "Search records anywhere", d: "Add records from any provider, in any country. Marioplan surfaces cited evidence." },
-  { t: "Brief the care team", d: "Doctors and pharmacists get an organized brief to use in their own letters." },
+  { t: "Read the denial", d: "Marioplan pinpoints the issues flagged by the insurer and traces the underlying issues in the case." },
+  { t: "Find potential answers", d: "Marioplan finds the established framework to resolve the flagged items and underlying issues." },
+  { t: "Work through the patient's preferred approach", d: "Marioplan works with patients and caregivers to fill in the gaps: find missing data from their overseas health records, connect with specialized care providers, and understand the exceptional aspects of the patient's case to justify access to their best solutions." },
+  { t: "Brief the care team", d: "Doctors and pharmacists get a cited brief with clear, suggested next steps to use in their own letters and requests. Final decisions stay with them." },
 ];
 
 export const Route = createFileRoute("/")({
@@ -41,7 +42,8 @@ function Home() {
         </section>
 
         <section className="border-t border-border py-14">
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+          <h2 className="font-heading text-3xl tracking-tight mb-8">How it works</h2>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
             {HOW.map((s, i) => (
               <li key={s.t} className="flex gap-4">
                 <span className="font-heading text-xl leading-none text-primary">{i + 1}</span>
