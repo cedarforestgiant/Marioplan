@@ -56,7 +56,6 @@ function Home() {
 
         <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed flex flex-col sm:flex-row sm:justify-between gap-4">
           <p className="max-w-3xl">{SAFETY}</p>
-          <Link to="/walkthrough" className="shrink-0 text-primary hover:underline underline-offset-4">Record walkthrough video</Link>
         </footer>
       </main>
     </div>
