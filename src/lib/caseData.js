@@ -91,4 +91,4 @@ export const CRITERIA = [
 ];
 
 export const SAFETY =
-  "Marioplan finds, organizes, and explains source-based evidence. Clinicians decide what is accurate and appropriate to include. Insurers make the coverage decision — no approval is guaranteed.";
+  "Marioplan finds, organizes, and explains evidence from your records and the coverage rules that apply. You decide what to share with your care team, your doctors decide what goes into the appeal, and your insurer makes the coverage decision. Approval is not guaranteed.";
