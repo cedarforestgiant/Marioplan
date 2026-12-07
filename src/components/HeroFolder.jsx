@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Link2 } from "lucide-react";
 import { CASE } from "@/lib/caseData";
 
 export default function HeroFolder() {
@@ -17,14 +17,17 @@ export default function HeroFolder() {
         <div className="mt-6 text-sm text-muted-foreground">Medicare Advantage Prior Authorization request for</div>
         <div className="mt-1 font-heading text-3xl tracking-tight">{CASE.medication}</div>
         <div className="mt-1 text-sm text-muted-foreground">{CASE.tier}</div>
-        <div className="mt-6 border-l-2 border-amber-300 pl-4 text-[15px] leading-relaxed text-foreground/80 italic">
-          “{CASE.insurerQuote}”
-        </div>
-        <div className="mt-6 text-xs text-muted-foreground">Not included in the original request</div>
+        <div className="mt-6 text-xs text-muted-foreground">Original request submitted with:</div>
         <div className="mt-2 flex flex-wrap gap-2">
-          {["Dr. Molina progress notes", "Treatment summary letter", "Platelet trend report"].map((r) => (
-            <span key={r} className="text-xs px-2.5 py-1 rounded-full border border-dashed border-primary/40 text-primary">{r}</span>
+          {["MyChart UCSF", "MyChart John Muir"].map((r) => (
+            <span key={r} className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-secondary border border-border text-foreground/80">
+              <Link2 className="h-3 w-3 text-muted-foreground" />{r}
+            </span>
           ))}
+        </div>
+        <div className="mt-6 text-xs text-muted-foreground">Reason for denial:</div>
+        <div className="mt-2 border-l-2 border-amber-300 pl-4 text-[15px] leading-relaxed text-foreground/80 italic font-semibold">
+          “{CASE.insurerQuote}”
         </div>
         <Link to="/demo"
           className="group mt-6 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 h-10 text-sm font-medium hover:bg-primary/90 transition">
