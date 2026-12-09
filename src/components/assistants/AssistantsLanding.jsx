@@ -39,7 +39,7 @@ export default function AssistantsLanding({ autoplay, onDone, selected }) {
           </ol>
         </section>
         <NextAssistants selected={selected} />
-        <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed max-w-3xl">{SAFETY}</footer>
+        <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed">{SAFETY}</footer>
       </main>
     </div>
   );
