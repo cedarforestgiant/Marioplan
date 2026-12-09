@@ -7,7 +7,7 @@ const PHRASES = ["missing clinical records", "expert second opinions", "knowledg
 export default function RotatingBlank() {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % PHRASES.length), 5600);
+    const t = setInterval(() => setI((n) => (n + 1) % PHRASES.length), 7000);
     return () => clearInterval(t);
   }, []);
 

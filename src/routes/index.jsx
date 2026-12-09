@@ -25,7 +25,7 @@ function Home() {
         <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="font-heading text-[2.6rem] sm:text-6xl leading-[1.04] tracking-tight">
-              Care companion for American seniors to access Tier 4 and Tier 5 medications
+              Care companion for America's seniors to access Tier 4 and Tier 5 medications
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
               We work with families helping loved ones on Medicare and Medicare Advantage obtain{" "}
