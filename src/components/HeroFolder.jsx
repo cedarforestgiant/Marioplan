@@ -11,7 +11,7 @@ export default function HeroFolder() {
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }}
         className="relative rounded-xl rounded-tl-none bg-card border border-border shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)] p-7">
         <div className="absolute bottom-full -left-px translate-y-px max-w-[80%] leading-snug rounded-t-lg bg-card border border-b-0 border-border px-4 pt-2 pb-1.5 text-xs font-medium text-muted-foreground">
-          Sample case: male, 68 years old diagnosed with MDS
+          Case: 68 year-old man with MDS
         </div>
         <div className="flex items-start justify-between gap-4">
           <div>
