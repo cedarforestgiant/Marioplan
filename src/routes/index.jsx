@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
+import HeroImage from "@/components/HeroImage";
 import RotatingBlank from "@/components/RotatingBlank";
 import { SAFETY } from "@/lib/caseData";
 
@@ -22,9 +23,10 @@ function Home() {
   return (
     <div className="min-h-screen font-care">
       <TopBar />
-      <main className="mx-auto max-w-6xl px-6">
-        <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+      <section className="relative overflow-hidden">
+        <HeroImage />
+        <div className="relative mx-auto max-w-6xl px-6 pt-[58vw] pb-16 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
+          <motion.div className="max-w-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">
               Unblock your <br className="hidden sm:block" />
               Tier 4 and Tier 5 medications
@@ -41,7 +43,13 @@ function Home() {
               </Link>
             </div>
           </motion.div>
-          <HeroFolder />
+        </div>
+      </section>
+      <main className="mx-auto max-w-6xl px-6">
+        <section className="border-t border-border py-14">
+          <div className="max-w-2xl">
+            <HeroFolder />
+          </div>
         </section>
 
         <section className="border-t border-border py-14">
