@@ -1,9 +1,6 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import MuseVideo from "@/components/assistants/MuseVideo";
 import NextAssistants from "@/components/assistants/NextAssistants";
-import { CONNECT_STEPS } from "@/lib/museScript";
 import { SAFETY } from "@/lib/caseData";
 
 export default function AssistantsLanding({ autoplay, onDone, selected }) {
@@ -16,27 +13,13 @@ export default function AssistantsLanding({ autoplay, onDone, selected }) {
             <span className="inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-accent text-accent-foreground">Coming soon</span>
             <h1 className="mt-5 text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">Connect Marioplan to your AI assistant</h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:balance]">
-              Connect Marioplan to your preferred AI assistant, such as Muse or Grokbot to track your case and status, without opening another app.
+              Marioplan integrates with AI assistants, such as Muse or Grokbot, to track your case and status.
             </p>
-            <Link to="/demo" className="mt-8 group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
-              Try Marioplan directly <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-            </Link>
+            <button type="button" disabled className="mt-8 inline-flex items-center rounded-full bg-muted text-muted-foreground border border-border px-6 h-12 text-[15px] font-medium cursor-not-allowed">
+              Coming soon
+            </button>
           </div>
           <MuseVideo autoplay={autoplay} onDone={onDone} />
-        </section>
-        <section className="border-t border-border py-14">
-          <h2 className="text-2xl font-normal tracking-[-0.01em]">How the connection works</h2>
-          <ol className="mt-8 grid sm:grid-cols-3 gap-x-10 gap-y-8">
-            {CONNECT_STEPS.map((s, i) => (
-              <li key={s.t} className="flex gap-4">
-                <span className="text-lg leading-none text-primary">{i + 1}</span>
-                <div>
-                  <div className="font-medium">{s.t}</div>
-                  <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.d}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
         </section>
         <NextAssistants selected={selected} />
         <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed">{SAFETY}</footer>
