@@ -12,7 +12,14 @@ export default function RotatingBlank() {
   }, []);
 
   return (
-    <span className="relative inline-grid align-baseline border-b-2 border-dashed border-primary/40 px-1">
+    <span className="ink-soft relative inline-grid align-baseline border-b-2 border-dashed border-primary/40 px-1">
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <filter id="ink-soft">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="1.6" />
+          <feGaussianBlur stdDeviation="0.2" />
+        </filter>
+      </svg>
       {/* Invisible copies reserve the widest phrase so the line never jumps */}
       {PHRASES.map((p) => (
         <span key={p} aria-hidden className="invisible col-start-1 row-start-1 font-hand text-[1.45em] leading-none whitespace-nowrap pr-2">{p}</span>

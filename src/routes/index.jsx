@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <div className="min-h-screen font-care">
+    <div className="min-h-screen font-care paper-grain">
       <TopBar />
       <main className="mx-auto max-w-6xl px-6">
         <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
