@@ -16,13 +16,12 @@ export default function NextAssistants({ selected }) {
 
   return (
     <section ref={ref} id="next" className="border-t border-border py-14 scroll-mt-20">
-      <h2 className="font-heading text-2xl">
+      <h2 className="text-2xl font-normal tracking-[-0.01em]">
         {picked && !picked.live ? `${picked.name} isn't connected yet` : "Which assistant should we connect next?"}
       </h2>
       <p className="mt-3 text-muted-foreground leading-relaxed max-w-2xl">
-        Muse is our first integration. Before we connect Marioplan to other assistants, we want to hear from the
-        patients, families and care teams who would use them. Tell us which assistant you rely on, and we'll enable
-        the most requested ones first.
+        We want to hear from the patients, families and care teams. Tell us which assistant you rely on, and we'll
+        work on enabling the most popular ones first.
       </p>
       <ul className="mt-8 flex flex-wrap gap-2">
         {others.map((a) => (
