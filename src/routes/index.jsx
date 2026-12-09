@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
@@ -32,10 +33,11 @@ function Home() {
               <RotatingBlank /> and unlock critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button type="button" disabled
-                className="inline-flex items-center rounded-full bg-muted text-muted-foreground border border-border px-6 h-12 text-[15px] font-medium cursor-not-allowed">
-                Coming soon
-              </button>
+              <Link to="/demo"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
+                Try the demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </Link>
+              <span className="text-sm text-muted-foreground">Coming soon</span>
             </div>
           </motion.div>
           <HeroFolder />

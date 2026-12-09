@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Link2 } from "lucide-react";
+import { Link2 } from "lucide-react";
 import { CASE } from "@/lib/caseData";
 
 export default function HeroFolder() {
@@ -21,21 +20,13 @@ export default function HeroFolder() {
           <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
         </div>
         <div className="mt-5 text-sm text-muted-foreground">Original request submitted with supporting patient records from:</div>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {["MyChart UCSF", "MyChart John Muir"].map((r) => (
-            <span key={r} className="inline-flex items-center gap-1.5 text-sm px-3 py-1 rounded-full bg-secondary border border-border">
-              <Link2 className="h-3.5 w-3.5 text-muted-foreground" />{r}
-            </span>
-          ))}
+        <div className="mt-2 flex items-center gap-1.5 text-sm">
+          <Link2 className="h-3.5 w-3.5 text-muted-foreground" />MyChart UCSF, MyChart John Muir
         </div>
         <div className="mt-5 text-sm text-muted-foreground">Reason for denial of first appeal:</div>
         <div className="mt-2 border-l-2 border-amber-300 pl-4 text-sm leading-relaxed italic font-semibold">
           “{CASE.insurerQuote}”
         </div>
-        <Link to="/demo"
-          className="group mt-5 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 h-10 text-sm font-medium hover:bg-primary/90 transition">
-          Try the demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-        </Link>
       </motion.div>
     </div>
     </div>
