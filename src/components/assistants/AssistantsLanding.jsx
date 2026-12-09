@@ -2,10 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import TopBar from "@/components/TopBar";
 import MuseVideo from "@/components/assistants/MuseVideo";
+import NextAssistants from "@/components/assistants/NextAssistants";
 import { CONNECT_STEPS } from "@/lib/museScript";
 import { SAFETY } from "@/lib/caseData";
 
-export default function AssistantsLanding({ autoplay, onDone }) {
+export default function AssistantsLanding({ autoplay, onDone, selected }) {
   return (
     <div className="min-h-screen">
       <TopBar />
@@ -37,6 +38,7 @@ export default function AssistantsLanding({ autoplay, onDone }) {
             ))}
           </ol>
         </section>
+        <NextAssistants selected={selected} />
         <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed max-w-3xl">{SAFETY}</footer>
       </main>
     </div>

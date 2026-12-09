@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import AssistantMenu from "@/components/AssistantMenu";
 
 export default function TopBar() {
   return (
@@ -8,7 +9,7 @@ export default function TopBar() {
           <span className="h-7 w-7 rounded-md bg-primary text-primary-foreground grid place-items-center font-heading text-lg leading-none">M</span>
           <span className="font-heading text-xl tracking-tight">Marioplan</span>
         </Link>
-        <Link to="/assistants" className="text-sm font-medium text-primary hover:underline underline-offset-4">Use from your assistant</Link>
+        <AssistantMenu />
       </div>
     </header>
   );
