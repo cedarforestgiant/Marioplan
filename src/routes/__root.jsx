@@ -12,8 +12,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Marioplan" },
-      { name: "description", content: "AI care companion for accessing Tier 4 and Tier 5 medications." },
+      { title: "Marioplan: Medicare care companion for accessing high cost medications" },
+      { name: "description", content: "Marioplan: Medicare care companion for accessing high cost medications." },
+      { property: "og:title", content: "Marioplan: Medicare care companion for accessing high cost medications" },
+      { property: "og:description", content: "Marioplan: Medicare care companion for accessing high cost medications." },
+      { property: "og:image", content: "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/6a2c0a062145028d7a0f24fcb402b1fc_marioplan-icon-192.png" },
     ],
     links: [
       { rel: "icon", type: "image/png", sizes: "32x32", href: "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/75709cf81c322384ab2068a1355e47e2_marioplan-favicon-32.png" },

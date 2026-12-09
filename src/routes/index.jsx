@@ -15,7 +15,7 @@ const HOW = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Marioplan — AI care companion for Tier 4 & 5 medications" }] }),
+  head: () => ({ meta: [{ title: "Marioplan: Medicare care companion for accessing high cost medications" }] }),
   component: Home,
 });
 
