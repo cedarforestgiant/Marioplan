@@ -26,11 +26,13 @@ function Home() {
         <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">
-              Unblock your Tier 4 and Tier 5 medications
+              Unblock your <br className="hidden sm:block" />
+              Tier 4 and Tier 5 medications
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
-              Marioplan is a care companion helping patients and families on Medicare and Medicare Advantage obtain{" "}
-              <RotatingBlank /> and pursue their critical drug benefits.
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:balance]">
+              Marioplan helps Medicare families{" "}
+              <span className="whitespace-nowrap">obtain <RotatingBlank /></span>{" "}
+              and pursue their critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link to="/demo"

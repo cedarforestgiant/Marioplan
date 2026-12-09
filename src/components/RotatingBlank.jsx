@@ -13,10 +13,6 @@ export default function RotatingBlank() {
 
   return (
     <span className="relative inline-grid align-baseline border-b-2 border-dashed border-primary/40 px-1">
-      {/* Invisible copies reserve the widest phrase so the line never jumps */}
-      {PHRASES.map((p) => (
-        <span key={p} aria-hidden className="invisible col-start-1 row-start-1 font-hand text-[1.45em] leading-none whitespace-nowrap pr-2">{p}</span>
-      ))}
       <AnimatePresence mode="wait">
         <motion.span key={PHRASES[i]}
           initial={{ clipPath: "inset(0 100% 0 0)", opacity: 1 }}
