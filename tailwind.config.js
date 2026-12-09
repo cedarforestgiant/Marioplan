@@ -68,6 +68,7 @@ export default {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
+  			care: ['var(--font-care)'],
   			hand: ['var(--font-hand)'],
   			mono: ['var(--font-mono)']
   		},

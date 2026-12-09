@@ -16,7 +16,7 @@ export default function HeroFolder() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-sm text-muted-foreground">Create a second appeal for Medicare Advantage Prior Authorization of</div>
-            <div className="mt-1 font-heading text-2xl tracking-tight">{CASE.medication}</div>
+            <div className="mt-1 text-[1.4rem] font-normal tracking-[-0.01em]">{CASE.medication}</div>
             <div className="text-sm text-muted-foreground">{CASE.tier}</div>
           </div>
           <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
