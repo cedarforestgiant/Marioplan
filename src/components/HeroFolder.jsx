@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Link2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Link2 } from "lucide-react";
 import { CASE } from "@/lib/caseData";
 
 export default function HeroFolder() {
@@ -28,6 +29,12 @@ export default function HeroFolder() {
         <div className="mt-5 text-sm text-muted-foreground">Reason for denial of first appeal:</div>
         <div className="mt-2 border-l-2 border-amber-300 pl-4 text-sm leading-relaxed italic font-semibold">
           “{CASE.insurerQuote}”
+        </div>
+        <div className="mt-6 flex justify-end">
+          <Link to="/demo"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-accent text-accent-foreground px-4 h-9 text-sm font-medium hover:bg-primary hover:text-primary-foreground hover:border-primary transition">
+            See the demo <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </motion.div>
     </div>
