@@ -15,8 +15,10 @@ export const Route = createRootRoute({
       { title: "Marioplan" },
       { name: "description", content: "AI care companion for accessing Tier 4 and Tier 5 medications." },
     ],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/75709cf81c322384ab2068a1355e47e2_marioplan-favicon-32.png" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/6a2c0a062145028d7a0f24fcb402b1fc_marioplan-icon-192.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/4cf8ebe6e77eae19325669886b4540cb_marioplan-apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..700&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" },
       { rel: "stylesheet", href: appCss },
