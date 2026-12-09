@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
+import RotatingBlank from "@/components/RotatingBlank";
 import { SAFETY } from "@/lib/caseData";
 
 const HOW = [
@@ -24,11 +25,11 @@ function Home() {
         <section className="grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center pt-16 pb-20 lg:pt-24">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="font-heading text-[2.6rem] sm:text-6xl leading-[1.04] tracking-tight">
-              AI care companion for accessing Tier 4 and Tier 5 medications
+              Care companion for American seniors to access Tier 4 and Tier 5 medications
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
-              When a high-cost medication is denied, we help families find the missing clinical records and expertise that
-              could strengthen a coverage request and unlock critical drug benefits.
+              We work with families helping loved ones on Medicare and Medicare Advantage obtain{" "}
+              <RotatingBlank /> and unlock critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <button type="button" disabled
