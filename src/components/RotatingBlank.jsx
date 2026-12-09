@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const PHRASES = ["missing clinical records", "expert second opinions", "knowledge without gatekeeping"];
+const PHRASES = ["missing clinical records", "expert second opinions", "a fair review of their case"];
 
 // Handwritten fill-in-the-blank: each phrase "writes" itself in left to right, then swaps.
 export default function RotatingBlank() {
