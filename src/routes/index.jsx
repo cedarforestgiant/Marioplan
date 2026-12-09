@@ -32,8 +32,8 @@ function Home() {
               Tier 4 and Tier 5 medications
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:balance]">
-              Marioplan helps Medicare families{" "}
-              <span className="whitespace-nowrap">obtain <RotatingBlank /></span>{" "}
+              Marioplan helps Medicare families<br />
+              <span className="whitespace-nowrap">obtain <RotatingBlank /></span><br />
               and pursue their critical drug benefits.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
