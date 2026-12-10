@@ -6,9 +6,9 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-// GitHub Pages serves a project site at https://<user>.github.io/<repo>/. Override with PAGES_BASE=/ for a
-// custom domain served from the root.
-const BASE = process.env.PAGES_BASE ?? "/Marioplan/";
+// Served from the root of the custom domain https://marioplan.com/. Without the custom domain, GitHub Pages
+// serves a project site at https://<user>.github.io/<repo>/: build with PAGES_BASE=/Marioplan/ for that.
+const BASE = process.env.PAGES_BASE ?? "/";
 
 // Platform-only modules, stubbed for the static build:
 // - `base44:document`: the Base44 builder/analytics hooks (served by the Base44 Vite plugin). Render nothing.

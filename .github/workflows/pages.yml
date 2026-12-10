@@ -1,4 +1,5 @@
-# Static build of the site for GitHub Pages: https://cedarforestgiant.github.io/Marioplan/
+# Static build of the site for GitHub Pages, served at the custom domain https://marioplan.com/
+# (set in the repo's Pages settings).
 # Independent of the Base44 build (`npm run build`), which keeps publishing through Base44.
 name: Deploy to GitHub Pages
 
