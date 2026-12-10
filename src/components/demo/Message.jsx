@@ -6,6 +6,7 @@ import BriefCard from "@/components/demo/BriefCard";
 import OutcomeCard from "@/components/demo/OutcomeCard";
 import RefusalCard from "@/components/demo/RefusalCard";
 import ModelLogo from "@/components/demo/ModelLogo";
+import MarioplanIcon from "@/components/MarioplanIcon";
 import { modelById } from "@/lib/models";
 
 const CARDS = {
@@ -17,7 +18,7 @@ const CARDS = {
 };
 
 export function Avatar({ hidden }) {
-  return <span className={`h-8 w-8 shrink-0 rounded-lg bg-primary text-primary-foreground grid place-items-center font-heading text-base ${hidden ? "invisible" : ""}`}>M</span>;
+  return <MarioplanIcon className={`h-8 w-8 rounded-lg ${hidden ? "invisible" : ""}`} />;
 }
 
 export function UserMessage({ text, attachments }) {

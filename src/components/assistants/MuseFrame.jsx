@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Paperclip, Plug, CheckCircle2, Sparkles } from "lucide-react";
+import MarioplanIcon from "@/components/MarioplanIcon";
 
 export default function MuseFrame({ f }) {
   const base = { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 } };
@@ -30,7 +31,7 @@ export default function MuseFrame({ f }) {
   return (
     <motion.div {...base} className="ml-9 rounded-xl bg-card text-card-foreground p-3 max-w-sm">
       <div className="flex items-center gap-2 text-sm font-medium">
-        <span className="h-5 w-5 rounded bg-primary text-primary-foreground grid place-items-center font-heading text-xs">M</span>
+        <MarioplanIcon className="h-5 w-5 rounded" />
         {f.title}
         <CheckCircle2 className="h-4 w-4 text-primary ml-auto" />
       </div>
