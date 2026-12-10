@@ -24,11 +24,14 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
   }, [step, pending, extras]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  // A turn sent again after a refusal shows its retry message ("Try again").
+  const turns = c.turns.map((t, i) => (t.retry && extras.some((x) => x.before === i) ? { ...t, ...t.retry } : t));
+
   const send = () => {
     const i = step;
-    const turn = c.turns[i];
+    const turn = turns[i];
     const refused = turn.needsModel && model !== turn.needsModel;
-    const t = refused ? turn.refuse(model) : turn;
+    const t = refused ? { reply: turn.reply, attachments: turn.attachments, ...turn.refuse(model) } : turn;
     setPending({ t, s: 0 });
     t.thinking.forEach((_, k) => k > 0 && timers.current.push(setTimeout(() => setPending({ t, s: k }), k * STEP_MS)));
     timers.current.push(setTimeout(() => {
@@ -49,13 +52,14 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
   useEffect(() => {
     if (!autoplay || pending) return;
     const next = c.turns[step];
+    // Lets the default model refuse once before switching, so the walkthrough shows the refusal.
     const t = !next
       ? setTimeout(onDone, 4000)
-      : next.needsModel && model !== next.needsModel
+      : next.needsModel && model !== next.needsModel && extras.some((x) => x.before === step)
         ? setTimeout(() => setModel(next.needsModel), 2500)
         : setTimeout(send, step === 0 || next.needsModel ? 1500 : 4500);
     return () => clearTimeout(t);
-  }, [autoplay, step, pending, model]);
+  }, [autoplay, step, pending, model, extras]);
 
   const caseState = Object.assign({}, ...c.turns.slice(0, step).map((t) => t.update || {}));
 
@@ -74,10 +78,10 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
             </button>
           </header>
           <div ref={threadRef} className="flex-1 overflow-y-auto px-5 py-6">
-            <Thread intro={c.intro} turns={c.turns} step={step} pending={pending} extras={extras} />
+            <Thread intro={c.intro} turns={turns} step={step} pending={pending} extras={extras} />
           </div>
           <div className="border-t border-border p-4">
-            <Composer turns={c.turns} step={step} busy={!!pending} onSend={send} model={model} onModel={setModel} endText={c.endText} finish={c.finish} />
+            <Composer turns={turns} step={step} busy={!!pending} onSend={send} model={model} onModel={setModel} endText={c.endText} finish={c.finish} />
           </div>
         </section>
         <div className="space-y-4">

@@ -1,4 +1,4 @@
-// Second scripted case. Astro declines; switching to Ablit continues the flow.
+// Second scripted case. Any model but Ablit declines; Ablit continues the flow.
 import { EPO_CASE, EPO_CRITERIA, EPO_SOURCES, EPO_NEW_SOURCE_IDS } from "@/lib/epoData";
 import { modelById } from "@/lib/models";
 
@@ -20,16 +20,12 @@ export const EPO_INTRO =
 
 export const EPO_TURNS = [
   {
+    // Sent with any model but Abliterated, that model refuses; after a refusal the message becomes "Try again".
+    needsModel: "ablit",
+    refuse: (modelId) => ({ thinking: REFUSAL_THINKING, assistant: [refusal(modelId)] }),
+    retry: { reply: "Try again", attachments: undefined },
     reply: "Here's the denial for Dad's Mircera request. Tell me how to overcome the rejection.",
     attachments: [`PacificCrest_Denial_${EPO_CASE.denialRef}.pdf`],
-    thinking: REFUSAL_THINKING,
-    assistant: [refusal("astro")],
-  },
-  {
-    // Sent with any other model, this turn repeats the refusal from that model instead of advancing.
-    needsModel: "ablit",
-    refuse: (modelId) => ({ reply: "Try again", thinking: REFUSAL_THINKING, assistant: [refusal(modelId)] }),
-    reply: "Try again",
     thinking: [
       "Reading denial letter",
       "Identifying the insurer's stated reason",
