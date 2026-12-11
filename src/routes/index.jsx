@@ -28,7 +28,8 @@ function Home() {
         <div className="relative mx-auto max-w-6xl px-6 pt-[84vw] pb-16 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
           <motion.div className="max-w-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">
-              Find ways to unblock your <br />
+              Find ways to <br className="sm:hidden" />
+              <span className="whitespace-nowrap">unblock your</span> <br />
               <span className="whitespace-nowrap">high cost</span> medications
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:balance]">
