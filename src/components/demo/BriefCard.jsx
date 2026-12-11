@@ -17,7 +17,7 @@ export default function BriefCard({ kase = CASE, criteria = CRITERIA, sources = 
       `Plan criteria and supporting evidence:`,
       ...criteria.map((c, i) => `${i + 1}. ${c.label}\n   ${rowOf(c).note}\n   Source: ${cites(c)}`),
       ``,
-      `Action requested: review the cited evidence, include what you judge accurate and appropriate in your letters, and submit a ${kase.appealType} to ${kase.insurer} (ref. ${kase.denialRef}) by ${kase.appealDeadline}.`,
+      `Action requested: review the cited evidence, reply with any corrections, then cite it in your letter of medical necessity and appeal letter, and submit a ${kase.appealType} to ${kase.insurer} (ref. ${kase.denialRef}) by ${kase.appealDeadline}.`,
     ].join("\n");
     await navigator.clipboard.writeText(text);
     toast.success("Brief copied");
@@ -49,7 +49,7 @@ export default function BriefCard({ kase = CASE, criteria = CRITERIA, sources = 
           <div className="flex items-center gap-2 font-medium text-accent-foreground"><Send className="h-4 w-4" /> Action requested by {kase.appealDeadline}</div>
           <ol className="mt-2 space-y-1 text-xs text-foreground/80 list-decimal pl-4">
             <li>Review the cited passages and {kase.reviewNote}.</li>
-            <li>Include what you judge accurate and appropriate in your letter of medical necessity and appeal letter.</li>
+            <li>Reply with any corrections, then cite this evidence in your letter of medical necessity and appeal letter.</li>
             <li>Submit a {kase.appealType} to {kase.insurer}, ref. {kase.denialRef}.</li>
           </ol>
         </div>
