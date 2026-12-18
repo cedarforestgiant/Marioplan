@@ -29,7 +29,7 @@ export default function MyStory() {
           fatal prognosis shouldn’t need their deepest zeal to get drugs they qualify for. Doctors and pharmacists shouldn’t
           have to moonlight as transcriptionists to shepherd appeals processes either. AI was critical to winning drug coverage. But it’s a
           tool, not a fix, and insurers can use it too. Until the system changes, patients and their care teams may want
-          to learn to use it better than they do. That’s why I built Marioplan.
+          to learn to use it better than they do. That’s why I started this project.
         </p>
       </div>
       </div>
