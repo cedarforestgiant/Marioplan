@@ -8,6 +8,8 @@ export default function MyStory() {
           “If your doctor really wanted you to have this medicine, he would make sure you got it.”
         </blockquote>
         <figcaption className="mt-3 pl-5 text-sm text-muted-foreground">My father’s insurer, explaining a denial</figcaption>
+        <img src="/images/phone-cord-1.webp" alt="" width="600" height="750" loading="lazy"
+          className="mt-10 w-full max-w-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_10px_30px_rgba(0,0,0,.14)]" />
       </figure>
       <div className="space-y-5 text-[17px] leading-relaxed text-foreground/85 lg:order-1">
         <p>
@@ -25,8 +27,8 @@ export default function MyStory() {
         <p>
           I should have felt relief. Instead I was chagrined. Caregiving is already a part time job, and families facing a
           fatal prognosis shouldn’t need their deepest zeal to get drugs they qualify for. Doctors and pharmacists shouldn’t
-          have to moonlight as transcriptionists to shepherd appeals processes either. AI is what got us through. But it’s a
-          tool, not a fix, and insurers can use it too. So until the system changes, patients and their care teams may want
+          have to moonlight as transcriptionists to shepherd appeals processes either. AI was critical to winning drug coverage. But it’s a
+          tool, not a fix, and insurers can use it too. Until the system changes, patients and their care teams may want
           to learn to use it better than they do. That’s why I built Marioplan.
         </p>
       </div>
