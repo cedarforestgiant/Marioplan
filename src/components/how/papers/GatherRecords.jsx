@@ -18,10 +18,10 @@ const DOT = {
 // A paperclip slid over the sheet's top edge. The whole wire is drawn behind the sheet, so only what sticks
 // out above the edge shows; the outer loops, which lie on the front of the paper, are drawn again on top.
 const CLIP_WIRE = "M9 36 V12 a4.5 4.5 0 0 1 9 0 V46 a7.5 7.5 0 0 1 -15 0 V9 a9 9 0 0 1 18 0 V30";
-const CLIP_FRONT = "M18 20 V46 a7.5 7.5 0 0 1 -15 0 V20";
+const CLIP_FRONT = "M18 14 V46 a7.5 7.5 0 0 1 -15 0 V14";
 function Paperclip({ front = false }) {
   return (
-    <svg className={`absolute -top-5 left-4 h-14 w-6 overflow-visible ${front ? "drop-shadow-[0_1px_0.5px_rgba(15,27,45,0.25)]" : ""}`}
+    <svg className={`absolute -top-3.5 left-1.5 h-14 w-6 overflow-visible ${front ? "drop-shadow-[0_1px_0.5px_rgba(15,27,45,0.25)]" : ""}`}
       viewBox="0 0 24 56" aria-hidden="true">
       <path d={front ? CLIP_FRONT : CLIP_WIRE} fill="none" stroke="hsl(215 16% 62%)" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
