@@ -1,7 +1,7 @@
 import TopBar from "@/components/TopBar";
 import MuseVideo from "@/components/assistants/MuseVideo";
 import NextAssistants from "@/components/assistants/NextAssistants";
-import { SAFETY } from "@/lib/caseData";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function AssistantsLanding({ autoplay, onDone, selected }) {
   return (
@@ -22,7 +22,7 @@ export default function AssistantsLanding({ autoplay, onDone, selected }) {
           <MuseVideo autoplay={autoplay} onDone={onDone} />
         </section>
         <NextAssistants selected={selected} />
-        <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed">{SAFETY}</footer>
+        <SiteFooter />
       </main>
     </div>
   );
