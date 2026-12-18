@@ -12,8 +12,10 @@ export default function AssistantsLanding({ autoplay, onDone, selected }) {
           <div>
             <span className="inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-accent text-accent-foreground">Coming soon</span>
             <h1 className="mt-5 text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">Connect Marioplan to your AI assistant</h1>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:balance]">
-              Marioplan integrates with AI assistants, such as Muse or Grokbot, to track your case and status.
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Marioplan integrates with <span className="whitespace-nowrap">AI assistants,</span>{" "}
+              <span className="whitespace-nowrap">such as Muse or Grokbot,</span>{" "}
+              <span className="whitespace-nowrap">to track your case and status.</span>
             </p>
             <button type="button" disabled className="mt-8 inline-flex items-center rounded-full bg-muted text-muted-foreground border border-border px-6 h-12 text-[15px] font-medium cursor-not-allowed">
               Coming soon
