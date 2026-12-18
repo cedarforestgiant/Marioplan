@@ -17,7 +17,7 @@ const DOT = {
 
 function Paperclip() {
   return (
-    <svg className="absolute -top-5 left-8 h-14 w-6 overflow-visible" viewBox="0 0 24 56" aria-hidden="true">
+    <svg className="absolute -top-6 left-3 h-14 w-6 overflow-visible" viewBox="0 0 24 56" aria-hidden="true">
       <path d="M8 40 V8 a6 6 0 0 1 12 0 V44 a9 9 0 0 1 -18 0 V14" fill="none" stroke="hsl(215 16% 62%)" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
@@ -37,8 +37,8 @@ export default function GatherRecords({ active, still }) {
       </Drop>
 
       <Drop {...p} delay={0.1} from={{ y: 30, x: 30, opacity: 0 }}>
-        <Sheet className="p-5 font-care" style={{ left: 212, top: 24, width: 222, height: 280, transform: "rotate(5deg)" }}>
-          <Paperclip />
+        <Sheet className="p-5 font-care" style={{ left: 212, top: 24, width: 222, height: 280, transform: "rotate(5deg)" }}
+          attached={<Paperclip />}>
           <div className="pl-8 text-[11px] text-muted-foreground">Specialist letter</div>
           <div className="mt-1 text-[13.5px] font-medium">Treatment summary</div>
           <Lines className="mt-4" widths={[90, 94, 82, 88, 60, 86, 72]} />
