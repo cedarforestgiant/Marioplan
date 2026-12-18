@@ -8,6 +8,8 @@ export default function MyStory() {
           “If your doctor really wanted you to have this medicine, he would make sure you got it.”
         </blockquote>
         <figcaption className="mt-3 pl-5 text-sm text-muted-foreground">My father’s insurer, explaining a denial</figcaption>
+        <img src="/images/phone-cord-1.webp" alt="" width="600" height="750" loading="lazy"
+          className="mt-10 w-full max-w-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_10px_30px_rgba(0,0,0,.14)]" />
       </figure>
       <div className="space-y-5 text-[17px] leading-relaxed text-foreground/85 lg:order-1">
         <p>
