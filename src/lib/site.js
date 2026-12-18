@@ -3,6 +3,9 @@
 // The public address of the site. Used for canonical links and link previews, which need absolute URLs.
 export const SITE_URL = "https://marioplan.com";
 
+// The company that operates Marioplan. Named in the terms, the privacy policy and the footer.
+export const LEGAL_ENTITY = "Satere Labs LLC";
+
 // Where visitors reach us. Shown in the footer, the terms and the privacy policy.
 export const CONTACT_EMAIL = "hello@marioplan.com";
 

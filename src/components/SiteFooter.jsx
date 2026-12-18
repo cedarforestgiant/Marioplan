@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SAFETY } from "@/lib/caseData";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, LEGAL_ENTITY } from "@/lib/site";
 
 const LINK = "underline underline-offset-2 hover:text-foreground transition";
 
@@ -16,6 +16,7 @@ export default function SiteFooter() {
         <Link to="/terms" className={LINK}>Terms and conditions</Link>
         <Link to="/privacy" className={LINK}>Privacy policy</Link>
         <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>{CONTACT_EMAIL}</a>
+        <span>© 2026 {LEGAL_ENTITY}</span>
       </nav>
     </footer>
   );

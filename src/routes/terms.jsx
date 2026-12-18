@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LegalPage from "@/components/legal/LegalPage";
-import { pageHead } from "@/lib/site";
+import { LEGAL_ENTITY, pageHead } from "@/lib/site";
 
 // Update LAST_UPDATED whenever the text below changes.
 const LAST_UPDATED = "December 18, 2026";
+// The US state whose law governs these terms, usually where the LLC is registered. Empty hides the section.
+const GOVERNING_STATE = "Alaska";
 
 export const Route = createFileRoute("/terms")({
   head: () => pageHead({
@@ -18,7 +20,7 @@ const SECTIONS = [
   {
     title: "About these terms",
     body: [
-      "These terms and conditions govern your use of the Marioplan website at marioplan.com, including the demo and the early access waitlist (together, the “Site”). By using the Site, you agree to these terms. If you do not agree, please do not use the Site.",
+      `Marioplan is operated by ${LEGAL_ENTITY} (“we”, “us”). These terms and conditions govern your use of the Marioplan website at marioplan.com, including the demo and the early access waitlist (together, the “Site”). By using the Site, you agree to these terms. If you do not agree, please do not use the Site.`,
     ],
   },
   {
@@ -57,7 +59,7 @@ const SECTIONS = [
   {
     title: "Our content",
     body: [
-      "The Site, including its text, design, graphics, logos and software, belongs to Marioplan or its licensors and is protected by intellectual property laws. You may view and share links to the Site for personal, non-commercial use. You may not copy, modify or redistribute it without our permission. Names of other companies and products shown on the Site belong to their owners.",
+      `The Site, including its text, design, graphics, logos and software, belongs to ${LEGAL_ENTITY} or its licensors and is protected by intellectual property laws. You may view and share links to the Site for personal, non-commercial use. You may not copy, modify or redistribute it without our permission. Names of other companies and products shown on the Site belong to their owners.`,
     ],
   },
   {
@@ -75,9 +77,15 @@ const SECTIONS = [
   {
     title: "Limitation of liability",
     body: [
-      "To the fullest extent the law allows, Marioplan and the people who build it will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, coverage, benefits or profits, arising from your use of the Site or reliance on anything in it. Some places do not allow these limits, so they may not all apply to you.",
+      `To the fullest extent the law allows, ${LEGAL_ENTITY} and the people who build Marioplan will not be liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, coverage, benefits or profits, arising from your use of the Site or reliance on anything in it. Some places do not allow these limits, so they may not all apply to you.`,
     ],
   },
+  ...(GOVERNING_STATE ? [{
+    title: "Governing law",
+    body: [
+      `These terms are governed by the laws of the State of ${GOVERNING_STATE} and applicable United States federal law, without regard to conflict of law rules.`,
+    ],
+  }] : []),
   {
     title: "Changes to these terms",
     body: [

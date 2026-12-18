@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LegalPage from "@/components/legal/LegalPage";
-import { pageHead } from "@/lib/site";
+import { LEGAL_ENTITY, pageHead } from "@/lib/site";
 
 // Update LAST_UPDATED whenever the text below changes.
 const LAST_UPDATED = "December 18, 2026";
@@ -22,7 +22,7 @@ const SECTIONS = [
   {
     title: "Summary",
     body: [
-      "Marioplan is in early development. The only personal information this website asks for is your email address, and optionally your role, when you join the early access waitlist. We use it only to contact you about Marioplan. We don't sell it, and we don't use advertising or analytics trackers.",
+      `The Marioplan website is run by ${LEGAL_ENTITY} (“we”, “us”). Marioplan is in early development. The only personal information this website asks for is your email address, and optionally your role, when you join the early access waitlist. We use it only to contact you about Marioplan. We don't sell it, and we don't use advertising or analytics trackers.`,
     ],
   },
   {
