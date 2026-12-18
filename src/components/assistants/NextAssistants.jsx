@@ -5,7 +5,6 @@ import { ASSISTANTS, getAssistant } from "@/lib/assistants";
 export default function NextAssistants({ selected }) {
   const ref = useRef(null);
   const picked = getAssistant(selected);
-  const others = ASSISTANTS.filter((a) => !a.live);
 
   useEffect(() => {
     if (!picked || picked.live) return;
@@ -17,14 +16,14 @@ export default function NextAssistants({ selected }) {
   return (
     <section ref={ref} id="next" className="border-t border-border py-14 scroll-mt-20">
       <h2 className="text-2xl font-normal tracking-[-0.01em]">
-        {picked && !picked.live ? `${picked.name} isn't connected yet` : "Which assistant should we connect next?"}
+        {picked && !picked.live ? `${picked.name} isn't connected yet` : "Which assistant should we connect first?"}
       </h2>
       <p className="mt-3 text-muted-foreground leading-relaxed max-w-2xl">
         We want to hear from the patients, families and care teams. Tell us which assistant you rely on, and we'll
         work on enabling the most popular ones first.
       </p>
       <ul className="mt-8 flex flex-wrap gap-2">
-        {others.map((a) => (
+        {ASSISTANTS.map((a) => (
           <li key={a.id} className={cn("text-sm px-3.5 py-1.5 rounded-full border",
             a.id === picked?.id ? "bg-accent text-accent-foreground border-primary/30" : "bg-card border-border")}>
             {a.name} <span className="text-muted-foreground">(not yet available)</span>
