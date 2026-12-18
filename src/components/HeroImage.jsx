@@ -1,6 +1,7 @@
 import { Image } from "@/components/ui/image";
+import { asset } from "@/lib/site";
 
-const SRC = "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/35a3805832a82d6e4046ca7e7a7476fd_hero-father-daughter.jpg";
+const SRC = asset("images/hero-father-daughter.jpg");
 
 // Mobile: tight crop on both faces on top. Tablet and up: right-anchored wide crop; the plain wall fades into the page behind the copy.
 // The hero section is capped at 1600px and centered, so on wider screens the photo's right edge fades out instead of ending in a hard line.

@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { WAITLIST_ENABLED } from "@/lib/waitlist";
+import { asset } from "@/lib/site";
 
-const LOGO = "https://base44.app/api/apps/6b1496c3c636faf3cc49156a/files/mp/public/6b1496c3c636faf3cc49156a/0a6b7e0299e26bbac7441fdb1abd1f91_marioplan-logo.png";
+const LOGO = asset("images/marioplan-logo.png");
 
 export default function TopBar() {
   return (
