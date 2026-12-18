@@ -10,7 +10,7 @@ const ctaClass =
 export const EXAMPLE_CASES = [
   {
     tab: "Medication appeal",
-    context: "Case: age 68 male with MDS prepares a second appeal for Medicare Advantage Prior Authorization of",
+    context: "Case: age 68 male with MDS needs a second appeal for Medicare Advantage Prior Authorization of",
     title: CASE.medication,
     subtitle: CASE.tier,
     badge: "1st Appeal Denied",
