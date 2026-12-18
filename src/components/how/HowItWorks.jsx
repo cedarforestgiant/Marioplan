@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     t: "Map the paths to coverage",
-    d: "Marioplan lays out the routes open to you, from an appeal or a formulary exception to a plan that covers your drug, with what each one needs. You choose the path.",
+    d: "Marioplan helps you find and evaluate your paths to coverage, from an appeal or a formulary exception to a plan that covers your drug.",
     Scene: MapPaths,
   },
   {
