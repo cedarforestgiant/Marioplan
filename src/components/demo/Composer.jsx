@@ -23,9 +23,9 @@ export default function Composer({ turns, step, busy, onSend, model, onModel, en
       <div className="flex items-center gap-2">
         <ModelPicker value={model} onChange={onModel} />
         <button onClick={onSend} disabled={busy}
-          className="flex-1 min-w-0 flex items-center gap-3 rounded-2xl border border-border bg-background px-4 h-14 text-left hover:border-primary/50 transition disabled:opacity-50">
-          {next.attachments && <Paperclip className="h-4 w-4 text-muted-foreground shrink-0" />}
-          <span className="flex-1 text-sm truncate"><TypingText text={next.reply} />{next.attachments && <span className="text-muted-foreground"> ({next.attachments.length} file{next.attachments.length > 1 ? "s" : ""})</span>}</span>
+          className="flex-1 min-w-0 flex items-center gap-2 sm:gap-3 rounded-2xl border border-border bg-background px-3 sm:px-4 py-2 min-h-14 text-left hover:border-primary/50 transition disabled:opacity-50">
+          {next.attachments && <Paperclip className="hidden sm:block h-4 w-4 text-muted-foreground shrink-0" />}
+          <span className="flex-1 min-w-0 text-sm line-clamp-3 sm:line-clamp-1"><TypingText text={next.reply} />{next.attachments && <span className="text-muted-foreground"> ({next.attachments.length} file{next.attachments.length > 1 ? "s" : ""})</span>}</span>
           <span className="h-8 w-8 rounded-full bg-primary text-primary-foreground grid place-items-center shrink-0"><ArrowUp className="h-4 w-4" /></span>
         </button>
       </div>
