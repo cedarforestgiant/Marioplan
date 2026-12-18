@@ -36,8 +36,8 @@ export const EXAMPLE_CASES = [
 function CaseCard({ item, front, first }) {
   return (
     <div
-      className={`h-full flex flex-col rounded-xl ${first ? "rounded-tl-none" : ""} bg-card border border-border p-7 ${
-        front ? "shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)]" : ""
+      className={`h-full flex flex-col rounded-xl ${first ? "rounded-tl-none" : ""} border border-border p-7 ${
+        front ? "bg-card shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)]" : "bg-secondary"
       }`}
     >
       <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
@@ -77,13 +77,15 @@ export default function HeroFolder({ cases = EXAMPLE_CASES }) {
       <div role="tablist" aria-label="Example cases" className="relative flex items-end gap-1 max-w-full">
         {cases.map((item, i) => {
           const isActive = i === active;
+          // A folder behind the front one sits 10px down and right; its tab shifts right and
+          // reaches 10px down behind the front folder, so it stays joined to its own folder.
           return (
             <button key={item.tab} type="button" role="tab" aria-selected={isActive}
               onClick={() => setActive(i)}
-              className={`relative -mb-px leading-snug rounded-t-lg border border-b-0 px-4 pt-2 pb-1.5 text-xs font-medium transition-colors ${
+              className={`relative leading-snug rounded-t-lg border border-b-0 border-border px-4 pt-2 text-xs font-medium transition-[color,transform] duration-[350ms] ease-out ${
                 isActive
-                  ? "z-20 bg-card border-border text-muted-foreground cursor-default"
-                  : "z-0 bg-secondary border-border text-muted-foreground/80 hover:text-foreground cursor-pointer mb-px"
+                  ? "z-20 -mb-px pb-1.5 bg-card text-muted-foreground cursor-default"
+                  : "z-0 -mb-[11px] pb-3 translate-x-[10px] bg-secondary text-muted-foreground/80 hover:text-foreground cursor-pointer"
               }`}>
               {item.tab}
             </button>
