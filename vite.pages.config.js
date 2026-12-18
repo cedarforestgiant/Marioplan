@@ -56,6 +56,7 @@ export default defineConfig({
         { path: "/dashboard" },
         { path: "/assistants" },
         { path: "/walkthrough" },
+        { path: "/terms" },
       ],
     }),
     react(),

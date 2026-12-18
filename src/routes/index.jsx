@@ -8,7 +8,7 @@ import RotatingBlank from "@/components/RotatingBlank";
 import WaitlistForm from "@/components/WaitlistForm";
 import AssistantMenu from "@/components/AssistantMenu";
 import HowItWorks from "@/components/how/HowItWorks";
-import { SAFETY } from "@/lib/caseData";
+import SiteFooter from "@/components/SiteFooter";
 import { WAITLIST_ENABLED } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/")({
@@ -73,9 +73,7 @@ function Home() {
           </section>
         )}
 
-        <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed">
-          <p>{SAFETY}</p>
-        </footer>
+        <SiteFooter />
       </main>
     </div>
   );
