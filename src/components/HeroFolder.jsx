@@ -20,7 +20,7 @@ export default function HeroFolder() {
             <div className="mt-1 text-[1.4rem] font-normal tracking-[-0.01em]">{CASE.medication}</div>
             <div className="text-sm text-muted-foreground">{CASE.tier}</div>
           </div>
-          <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Appeal denied</span>
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">1st Appeal Denied</span>
         </div>
         <div className="mt-5 text-sm text-muted-foreground">Original request submitted with supporting patient records from:</div>
         <div className="mt-2 flex items-center gap-1.5 text-sm">
