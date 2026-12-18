@@ -16,10 +16,12 @@ const TORN = (() => {
   return `polygon(${pts.join(", ")})`;
 })();
 
-// `attached` (a paperclip, a pin) renders over the sheet but outside its clipping, so it can stick out past the edge.
-export function Sheet({ className, style, torn = false, attached, children }) {
+// `behind` and `attached` (the two halves of a paperclip, say) render under and over the sheet,
+// outside its clipping, so they can stick out past the edge.
+export function Sheet({ className, style, torn = false, behind, attached, children }) {
   return (
     <div className={cn("absolute", torn ? "drop-shadow-[0_18px_22px_rgba(15,27,45,0.18)]" : "")} style={style}>
+      {behind}
       <div className={cn("relative h-full overflow-hidden bg-card text-card-foreground",
         torn ? "rounded-t-[3px]" : "rounded-[3px] border border-border/80 shadow-[0_24px_48px_-24px_rgba(15,27,45,0.35)]", className)}
         style={torn ? { clipPath: TORN } : undefined}>

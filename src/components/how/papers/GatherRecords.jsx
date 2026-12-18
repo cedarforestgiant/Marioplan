@@ -15,10 +15,15 @@ const DOT = {
   letterSpacing: "0.05em",
 };
 
-function Paperclip() {
+// A paperclip slid over the sheet's top edge. The whole wire is drawn behind the sheet, so only what sticks
+// out above the edge shows; the outer loops, which lie on the front of the paper, are drawn again on top.
+const CLIP_WIRE = "M9 36 V12 a4.5 4.5 0 0 1 9 0 V46 a7.5 7.5 0 0 1 -15 0 V9 a9 9 0 0 1 18 0 V30";
+const CLIP_FRONT = "M18 20 V46 a7.5 7.5 0 0 1 -15 0 V20";
+function Paperclip({ front = false }) {
   return (
-    <svg className="absolute -top-6 left-3 h-14 w-6 overflow-visible" viewBox="0 0 24 56" aria-hidden="true">
-      <path d="M8 40 V8 a6 6 0 0 1 12 0 V44 a9 9 0 0 1 -18 0 V14" fill="none" stroke="hsl(215 16% 62%)" strokeWidth="2.2" strokeLinecap="round" />
+    <svg className={`absolute -top-5 left-4 h-14 w-6 overflow-visible ${front ? "drop-shadow-[0_1px_0.5px_rgba(15,27,45,0.25)]" : ""}`}
+      viewBox="0 0 24 56" aria-hidden="true">
+      <path d={front ? CLIP_FRONT : CLIP_WIRE} fill="none" stroke="hsl(215 16% 62%)" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -38,7 +43,7 @@ export default function GatherRecords({ active, still }) {
 
       <Drop {...p} delay={0.1} from={{ y: 30, x: 30, opacity: 0 }}>
         <Sheet className="p-5 font-care" style={{ left: 212, top: 24, width: 222, height: 280, transform: "rotate(5deg)" }}
-          attached={<Paperclip />}>
+          behind={<Paperclip />} attached={<Paperclip front />}>
           <div className="pl-8 text-[11px] text-muted-foreground">Specialist letter</div>
           <div className="mt-1 text-[13.5px] font-medium">Treatment summary</div>
           <Lines className="mt-4" widths={[90, 94, 82, 88, 60, 86, 72]} />
@@ -68,7 +73,7 @@ export default function GatherRecords({ active, still }) {
             <svg className="absolute -left-[22px] top-[10px] h-4 w-5 overflow-visible" viewBox="0 0 20 16" aria-hidden="true">
               <path d="M19 6 C 13 4, 8 5, 2 9 M2 9 L8 3 M2 9 L9 12" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            adding your<br />relevant foreign<br />medical records<br />can improve<br />the appeal case!
+            foreign medical<br />records improve<br />the appeal!
           </Note>
         </Sheet>
       </Drop>
