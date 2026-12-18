@@ -2,7 +2,14 @@ export default function MyStory() {
   return (
     <section id="my-story" aria-labelledby="my-story-title" className="border-t border-border py-14 scroll-mt-20">
       <h2 id="my-story-title" className="text-2xl font-normal tracking-[-0.01em]">My story</h2>
-      <div className="mt-6 max-w-2xl space-y-5 text-[17px] leading-relaxed text-foreground/85">
+      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:gap-16">
+      <figure className="lg:order-2 lg:pt-1">
+        <blockquote className="border-l-2 border-primary/50 pl-5 text-[1.45rem] sm:text-[1.7rem] leading-snug tracking-[-0.01em] text-foreground [text-wrap:balance]">
+          “If your doctor really wanted you to have this medicine, he would make sure you got it.”
+        </blockquote>
+        <figcaption className="mt-3 pl-5 text-sm text-muted-foreground">My father’s insurer, explaining a denial</figcaption>
+      </figure>
+      <div className="space-y-5 text-[17px] leading-relaxed text-foreground/85 lg:order-1">
         <p>
           My father was dying, and his insurer had refused to cover his medications. After days of trying to reach them,
           I got through to a regional manager and asked what the denial required of us. Her answer: “If your doctor really
@@ -22,6 +29,7 @@ export default function MyStory() {
           tool, not a fix, and insurers can use it too. So until the system changes, patients and their care teams may want
           to learn to use it better than they do. That’s why I built Marioplan.
         </p>
+      </div>
       </div>
     </section>
   );
