@@ -19,7 +19,7 @@ function Home() {
   return (
     <div className="min-h-screen font-care">
       <TopBar />
-      <section className="relative overflow-hidden">
+      <section className="relative mx-auto max-w-[1600px] overflow-hidden">
         <HeroImage />
         <div className="relative mx-auto max-w-6xl px-6 pt-[84vw] pb-16 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
           <motion.div className="max-w-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -58,14 +58,12 @@ function Home() {
 
         {WAITLIST_ENABLED && (
           <section id="waitlist" className="border-t border-border py-14 scroll-mt-20">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-normal tracking-[-0.01em]">Get early access</h2>
-              <p className="mt-2 text-muted-foreground leading-relaxed">
-                Marioplan is in early development. Join the waitlist and we'll reach out when it's ready to help with a real case.
-              </p>
-              <div className="mt-6">
-                <WaitlistForm />
-              </div>
+            <h2 className="text-2xl font-normal tracking-[-0.01em]">Get early access</h2>
+            <p className="mt-2 text-muted-foreground leading-relaxed">
+              Marioplan is in early development. Join the waitlist and we'll reach out when it's ready to help with a real case.
+            </p>
+            <div className="mt-6 max-w-2xl">
+              <WaitlistForm />
             </div>
           </section>
         )}
