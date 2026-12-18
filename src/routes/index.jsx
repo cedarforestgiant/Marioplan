@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import TopBar from "@/components/TopBar";
-import HeroFolder, { EXAMPLE_CASES } from "@/components/HeroFolder";
+import HeroFolder from "@/components/HeroFolder";
 import HeroImage from "@/components/HeroImage";
 import RotatingBlank from "@/components/RotatingBlank";
 import WaitlistForm from "@/components/WaitlistForm";
@@ -54,10 +54,8 @@ function Home() {
       <main className="mx-auto max-w-6xl px-6">
         <section className="border-t border-border py-14">
           <h2 className="text-2xl font-normal tracking-[-0.01em]">Example cases</h2>
-          <div className="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-2">
-            {EXAMPLE_CASES.map((item, i) => (
-              <HeroFolder key={item.tab} item={item} delay={i * 0.15} />
-            ))}
+          <div className="mt-8 max-w-2xl">
+            <HeroFolder />
           </div>
         </section>
 
