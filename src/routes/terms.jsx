@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import TopBar from "@/components/TopBar";
-import SiteFooter from "@/components/SiteFooter";
+import LegalPage from "@/components/legal/LegalPage";
+import { pageHead } from "@/lib/site";
 
 // Update LAST_UPDATED whenever the text below changes.
 const LAST_UPDATED = "December 18, 2026";
-// Where visitors send questions about these terms. Leave empty to hide the contact section.
-const CONTACT_EMAIL = "";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: [{ title: "Terms and conditions | Marioplan" }] }),
+  head: () => pageHead({
+    title: "Terms and conditions | Marioplan",
+    description: "The terms for using the Marioplan website, its demo and the early access waitlist.",
+    path: "/terms/",
+  }),
   component: TermsPage,
 });
 
@@ -16,20 +18,20 @@ const SECTIONS = [
   {
     title: "About these terms",
     body: [
-      "These terms and conditions govern your use of the Marioplan website at marioplan.com, including the demo, the walkthrough and the early access waitlist (together, the “Site”). By using the Site, you agree to these terms. If you do not agree, please do not use the Site.",
+      "These terms and conditions govern your use of the Marioplan website at marioplan.com, including the demo and the early access waitlist (together, the “Site”). By using the Site, you agree to these terms. If you do not agree, please do not use the Site.",
     ],
   },
   {
     title: "Marioplan is in early development",
     body: [
-      "Marioplan is not yet available for real cases. The demo and walkthrough use sample patients, sample records and simulated responses to show how Marioplan is meant to work. They are illustrations, not a working service, and nothing in them is about you or your coverage.",
+      "Marioplan is not yet available for real cases. The demo and example cases use sample patients, sample records and simulated responses to show how Marioplan is meant to work. They are illustrations, not a working service, and nothing in them is about you or your coverage.",
       "Features described on the Site, including integrations with AI assistants, may change, be delayed or never be released.",
     ],
   },
   {
     title: "Not medical, legal or insurance advice",
     body: [
-      "Marioplan helps people find, organize and explain evidence from their records and the coverage rules that apply. It does not provide medical, legal, insurance or financial advice, and it does not replace your doctor, pharmacist, plan or an attorney. Always talk with your care team before making decisions about your treatment, and check deadlines and requirements with your plan.",
+      "Marioplan helps people find, organize and explain evidence from their records and the coverage rules that apply. It does not provide medical, legal, insurance or financial advice, and it does not replace your doctor, pharmacist, plan or an attorney. Decisions about your treatment are yours to make with your care team, and your plan is the final word on its own deadlines and requirements.",
       "Marioplan cannot promise any outcome. A coverage request, exception or appeal may be denied, and approval is never guaranteed.",
     ],
   },
@@ -42,7 +44,7 @@ const SECTIONS = [
   {
     title: "The early access waitlist",
     body: [
-      "If you join the waitlist, you give us your email address and, if you choose, the role that best describes you. We use this only to contact you about Marioplan, including when early access opens. Joining the waitlist does not guarantee access, and you can ask to be removed at any time.",
+      "If you join the waitlist, you give us your email address and, if you choose, the role that best describes you. We use this only to contact you about Marioplan, including when early access opens. Joining the waitlist does not guarantee access, and you can ask to be removed at any time. Our privacy policy explains how we handle this information.",
       "Please do not send us health information, records or details about a case through the waitlist or the demo.",
     ],
   },
@@ -61,7 +63,7 @@ const SECTIONS = [
   {
     title: "Third-party links and services",
     body: [
-      "The Site may link to or rely on services run by others, such as hosting, fonts and the waitlist database. We are not responsible for their content or practices, and your use of them may be subject to their own terms.",
+      "The Site may link to or rely on services run by others, such as hosting, fonts and the waitlist database. Our privacy policy lists them. We are not responsible for their content or practices, and your use of them may be subject to their own terms.",
     ],
   },
   {
@@ -85,33 +87,5 @@ const SECTIONS = [
 ];
 
 function TermsPage() {
-  return (
-    <div className="min-h-screen font-care">
-      <TopBar />
-      <main className="mx-auto max-w-6xl px-6">
-        <article className="max-w-3xl pt-14 pb-16 lg:pt-20">
-          <h1 className="text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">Terms and conditions</h1>
-          <p className="mt-4 text-sm text-muted-foreground">Last updated {LAST_UPDATED}</p>
-          {SECTIONS.map((section) => (
-            <section key={section.title} className="mt-10">
-              <h2 className="text-xl font-medium tracking-[-0.01em]">{section.title}</h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph} className="mt-3 text-muted-foreground leading-relaxed">{paragraph}</p>
-              ))}
-            </section>
-          ))}
-          {CONTACT_EMAIL && (
-            <section className="mt-10">
-              <h2 className="text-xl font-medium tracking-[-0.01em]">Contact</h2>
-              <p className="mt-3 text-muted-foreground leading-relaxed">
-                Questions about these terms? Email us at{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">{CONTACT_EMAIL}</a>.
-              </p>
-            </section>
-          )}
-        </article>
-        <SiteFooter />
-      </main>
-    </div>
-  );
+  return <LegalPage title="Terms and conditions" lastUpdated={LAST_UPDATED} sections={SECTIONS} contactLine="Questions about these terms? Email us at" />;
 }

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -12,7 +13,11 @@ import SiteFooter from "@/components/SiteFooter";
 import { WAITLIST_ENABLED } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Marioplan: Medicare care companion for accessing high cost medications" }] }),
+  head: () => pageHead({
+    title: "Marioplan: Medicare care companion for accessing high cost medications",
+    description: "A denial isn’t the last word. Marioplan helps Medicare families obtain missing clinical records and expert second opinions, and pursue their critical drug benefits.",
+    path: "/",
+  }),
   component: Home,
 });
 
@@ -70,6 +75,10 @@ function Home() {
             <div className="mt-6 max-w-2xl">
               <WaitlistForm />
             </div>
+            <p className="-mt-1 max-w-lg px-4 text-xs text-muted-foreground leading-relaxed">
+              We'll only use your email to contact you about early access.{" "}
+              <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground transition">Privacy policy</Link>
+            </p>
           </section>
         )}
 
