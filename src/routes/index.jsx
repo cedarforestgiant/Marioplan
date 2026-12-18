@@ -10,6 +10,7 @@ import WaitlistForm from "@/components/WaitlistForm";
 import AssistantMenu from "@/components/AssistantMenu";
 import HowItWorks from "@/components/how/HowItWorks";
 import SiteFooter from "@/components/SiteFooter";
+import MyStory from "@/components/MyStory";
 import { WAITLIST_ENABLED } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/")({
@@ -65,6 +66,8 @@ function Home() {
         </section>
 
         <HowItWorks />
+
+        <MyStory />
 
         {WAITLIST_ENABLED && (
           <section id="waitlist" className="border-t border-border py-14 scroll-mt-20">
