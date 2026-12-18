@@ -28,6 +28,19 @@ function Paperclip({ front = false }) {
   );
 }
 
+// A made-up patient portal wordmark, in the style of the portals hospitals print from (not any real brand).
+function PortalMark() {
+  return (
+    <div className="flex items-center gap-1.5 pl-7">
+      <svg className="h-[18px] w-[18px]" viewBox="0 0 18 18" aria-hidden="true">
+        <rect width="18" height="18" rx="4.5" fill="#1d6fb8" />
+        <path d="M9 13.6 C 5 11 3.6 9.2 3.6 7.2 a2.7 2.7 0 0 1 5.4 -0.9 a2.7 2.7 0 0 1 5.4 0.9 C 14.4 9.2 13 11 9 13.6 Z" fill="#fff" />
+      </svg>
+      <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#1d6fb8]">My<span className="font-normal">Care</span></span>
+    </div>
+  );
+}
+
 // Two ordinary records behind; on top, the outside lab printout the insurer never saw.
 export default function GatherRecords({ active, still }) {
   const p = { active, still };
@@ -35,8 +48,7 @@ export default function GatherRecords({ active, still }) {
     <>
       <Drop {...p} from={{ y: 30, x: -30, opacity: 0 }}>
         <Sheet className="p-5 font-care" style={{ left: 4, top: 12, width: 226, height: 280, transform: "rotate(-6deg)" }}>
-          <div className="text-[11px] text-muted-foreground">Patient portal</div>
-          <div className="mt-1 text-[13.5px] font-medium">Hematology consult note</div>
+          <div className="text-[13.5px] font-medium">Hematology consult note</div>
           <Lines className="mt-4" widths={[94, 88, 70, 92, 58, 84, 76]} />
         </Sheet>
       </Drop>
@@ -44,8 +56,8 @@ export default function GatherRecords({ active, still }) {
       <Drop {...p} delay={0.1} from={{ y: 30, x: 30, opacity: 0 }}>
         <Sheet className="p-5 font-care" style={{ left: 212, top: 24, width: 222, height: 280, transform: "rotate(5deg)" }}
           behind={<Paperclip />} attached={<Paperclip front />}>
-          <div className="pl-8 text-[11px] text-muted-foreground">Specialist letter</div>
-          <div className="mt-1 text-[13.5px] font-medium">Treatment summary</div>
+          <PortalMark />
+          <div className="mt-2 text-[13.5px] font-medium">After Visit Summary</div>
           <Lines className="mt-4" widths={[90, 94, 82, 88, 60, 86, 72]} />
         </Sheet>
       </Drop>
@@ -57,7 +69,7 @@ export default function GatherRecords({ active, still }) {
           <div className="absolute inset-y-0 right-0 w-[22px] border-l border-dashed border-foreground/20" style={STRIP} aria-hidden="true" />
 
           <div className="relative px-[38px] pt-[13px] text-[11px] uppercase leading-[21px]" style={DOT}>
-            <div className="flex justify-between"><span>Laboratorio clinico</span><span>Pag 1</span></div>
+            <div className="flex justify-between"><span>Laboratorio clinico de Santiago</span><span>Pag 1</span></div>
             <div className="flex justify-between"><span>Paciente ********</span><span>Inf 0418</span></div>
             <div className="mt-[21px]">
               <HandCircle {...p} delay={0.9}><span>Recuento de plaquetas</span></HandCircle>
