@@ -1,0 +1,77 @@
+import { Drop, HandCircle, INK, Lines, Note, Sheet } from "@/components/how/papers/parts";
+
+const LAB_ROWS = [["09-ENE", "18"], ["14-MAY", "85"], ["02-JUL", "112"], ["10-SEP", "130"]];
+
+// Continuous-feed printer paper: pale green bars, perforated tractor strips with sprocket holes.
+const GREEN_BAR = "repeating-linear-gradient(to bottom, rgb(214 236 218 / 0.8) 0 21px, transparent 21px 42px)";
+const HOLES = "radial-gradient(circle, hsl(var(--background)) 0 3.4px, rgb(15 27 45 / 0.22) 3.5px 4.2px, transparent 4.3px)";
+const STRIP = { backgroundImage: HOLES, backgroundSize: "20px 21px", backgroundPosition: "center 3px" };
+
+// Impact-printed ribbon ink: monospace caps, slightly faded and doubled.
+const DOT = {
+  fontFamily: "var(--font-mono)",
+  color: "rgb(48 48 66 / 0.85)",
+  textShadow: "0.4px 0.2px 0 rgb(48 48 66 / 0.45)",
+  letterSpacing: "0.05em",
+};
+
+function Paperclip() {
+  return (
+    <svg className="absolute -top-5 left-8 h-14 w-6 overflow-visible" viewBox="0 0 24 56" aria-hidden="true">
+      <path d="M8 40 V8 a6 6 0 0 1 12 0 V44 a9 9 0 0 1 -18 0 V14" fill="none" stroke="hsl(215 16% 62%)" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+// Two ordinary records behind; on top, the outside lab printout the insurer never saw.
+export default function GatherRecords({ active, still }) {
+  const p = { active, still };
+  return (
+    <>
+      <Drop {...p} from={{ y: 30, x: -30, opacity: 0 }}>
+        <Sheet className="p-5 font-care" style={{ left: 4, top: 12, width: 226, height: 280, transform: "rotate(-6deg)" }}>
+          <div className="text-[11px] text-muted-foreground">Patient portal</div>
+          <div className="mt-1 text-[13.5px] font-medium">Hematology consult note</div>
+          <Lines className="mt-4" widths={[94, 88, 70, 92, 58, 84, 76]} />
+        </Sheet>
+      </Drop>
+
+      <Drop {...p} delay={0.1} from={{ y: 30, x: 30, opacity: 0 }}>
+        <Sheet className="p-5 font-care" style={{ left: 212, top: 24, width: 222, height: 280, transform: "rotate(5deg)" }}>
+          <Paperclip />
+          <div className="pl-8 text-[11px] text-muted-foreground">Specialist letter</div>
+          <div className="mt-1 text-[13.5px] font-medium">Treatment summary</div>
+          <Lines className="mt-4" widths={[90, 94, 82, 88, 60, 86, 72]} />
+        </Sheet>
+      </Drop>
+
+      <Drop {...p} delay={0.22} from={{ y: 50, opacity: 0 }}>
+        <Sheet className="rounded-none bg-[#fdfdf7]" style={{ left: 40, top: 118, width: 360, height: 340, transform: "rotate(-1.5deg)" }}>
+          <div className="absolute inset-0" style={{ backgroundImage: GREEN_BAR }} aria-hidden="true" />
+          <div className="absolute inset-y-0 left-0 w-[22px] border-r border-dashed border-foreground/20" style={STRIP} aria-hidden="true" />
+          <div className="absolute inset-y-0 right-0 w-[22px] border-l border-dashed border-foreground/20" style={STRIP} aria-hidden="true" />
+
+          <div className="relative px-[38px] pt-[13px] text-[11px] uppercase leading-[21px]" style={DOT}>
+            <div className="flex justify-between"><span>Laboratorio clinico</span><span>Pag 1</span></div>
+            <div className="flex justify-between"><span>Paciente ********</span><span>Inf 0418</span></div>
+            <div className="mt-[21px]">
+              <HandCircle {...p} delay={0.9}><span>Recuento de plaquetas</span></HandCircle>
+            </div>
+            <div className="mt-[21px] flex w-[140px] justify-between"><span>Fecha</span><span>x10e9/L</span></div>
+            {LAB_ROWS.map(([d, v]) => (
+              <div key={d} className="flex w-[140px] justify-between"><span>{d}</span><span>{v}</span></div>
+            ))}
+            <div className="mt-[21px]">*** Fin del informe ***</div>
+          </div>
+
+          <Note {...p} delay={1.5} className="left-[234px] top-[64px] rotate-[-5deg] text-[21px] leading-[0.95]">
+            <svg className="absolute -left-[22px] top-[10px] h-4 w-5 overflow-visible" viewBox="0 0 20 16" aria-hidden="true">
+              <path d="M19 6 C 13 4, 8 5, 2 9 M2 9 L8 3 M2 9 L9 12" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            the records<br />the insurer<br />never saw
+          </Note>
+        </Sheet>
+      </Drop>
+    </>
+  );
+}

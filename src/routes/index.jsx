@@ -5,14 +5,10 @@ import TopBar from "@/components/TopBar";
 import HeroFolder from "@/components/HeroFolder";
 import HeroImage from "@/components/HeroImage";
 import RotatingBlank from "@/components/RotatingBlank";
+import WaitlistForm from "@/components/WaitlistForm";
+import HowItWorks from "@/components/how/HowItWorks";
 import { SAFETY } from "@/lib/caseData";
-
-const HOW = [
-  { t: "Read the denial", d: "Marioplan pinpoints what the insurer flagged and traces the gaps in the case behind it." },
-  { t: "Find potential answers", d: "Marioplan checks each flagged item against the rules that apply: Medicare coverage policies, the insurer's prior authorization criteria and formulary exception rules." },
-  { t: "Work through the patient's preferred approach", d: "Marioplan follows the pathway you prefer and helps you gather just what it needs, such as overseas records or a specialist's opinion, to justify access to the treatment that's best for you." },
-  { t: "Brief your care team", d: "Marioplan gives you clear, sourced talking points to hand to your doctors and pharmacists, so they can submit a stronger appeal for your medication." },
-];
+import { WAITLIST_ENABLED } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Marioplan: Medicare care companion for accessing high cost medications" }] }),
@@ -41,6 +37,12 @@ function Home() {
                 className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 h-12 text-[15px] font-medium hover:bg-primary/90 transition">
                 Try the demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
+              {WAITLIST_ENABLED && (
+                <a href="#waitlist"
+                  className="inline-flex items-center rounded-full border border-border bg-background/80 px-6 h-12 text-[15px] font-medium hover:bg-secondary transition">
+                  Get early access
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
@@ -52,20 +54,21 @@ function Home() {
           </div>
         </section>
 
-        <section className="border-t border-border py-14">
-          <h2 className="text-2xl font-normal tracking-[-0.01em] mb-8">How it works</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
-            {HOW.map((s, i) => (
-              <li key={s.t} className="flex gap-4">
-                <span className="text-lg leading-none text-primary">{i + 1}</span>
-                <div>
-                  <div className="font-medium">{s.t}</div>
-                  <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{s.d}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <HowItWorks />
+
+        {WAITLIST_ENABLED && (
+          <section id="waitlist" className="border-t border-border py-14 scroll-mt-20">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl font-normal tracking-[-0.01em]">Get early access</h2>
+              <p className="mt-2 text-muted-foreground leading-relaxed">
+                Marioplan is in early development. Join the waitlist and we'll reach out when it's ready to help with a real case.
+              </p>
+              <div className="mt-6">
+                <WaitlistForm />
+              </div>
+            </div>
+          </section>
+        )}
 
         <footer className="border-t border-border py-8 text-xs text-muted-foreground leading-relaxed">
           <p>{SAFETY}</p>

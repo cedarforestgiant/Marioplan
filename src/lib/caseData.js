@@ -32,17 +32,17 @@ export const SOURCES = {
   },
   molinaNotes: {
     abroad: true,
-    file: "Molina_Progress_Notes_Jan-Apr_2026.pdf",
-    short: "Dr. Molina progress notes, Jan–Apr 2026",
-    origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
+    file: "Vidal_Progress_Notes_Jan-Apr_2026.pdf",
+    short: "Dr. Vidal progress notes, Jan–Apr 2026",
+    origin: "Dr. Andrés Vidal, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Feb 2026: prednisone 1 mg/kg, platelets 64 at week 2. Mar: relapse to 22 after taper. IVIG 1 g/kg ×2, response ~10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
   },
   molinaLetter: {
     abroad: true,
-    file: "Molina_Treatment_Summary_2026-09-12.pdf",
-    short: "Dr. Molina treatment summary letter, Sep 12, 2026",
-    origin: "Dr. Andrés Molina, Hematology, Clínica Santa María (Santiago, Chile)",
+    file: "Vidal_Treatment_Summary_2026-09-12.pdf",
+    short: "Dr. Vidal treatment summary letter, Sep 12, 2026",
+    origin: "Dr. Andrés Vidal, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
       "Eltrombopag olamine is the preferred agent given failed first-line therapy and a stable response. Recommend continuation without change of formulation or agent.",
   },

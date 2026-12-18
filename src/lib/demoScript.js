@@ -35,14 +35,14 @@ export const TURNS = [
     reply: "Yes, months of records from his hematologist abroad.",
     attachments: NEW_SOURCE_IDS.map((id) => SOURCES[id].file),
     thinking: [
-      "Reading Dr. Molina progress notes (Jan–Apr 2026)",
-      "Reading Dr. Molina treatment summary letter",
+      "Reading Dr. Vidal progress notes (Jan–Apr 2026)",
+      "Reading Dr. Vidal treatment summary letter",
       "Reading Clínica Santa María platelet trend report",
       "Matching records against the 3 open criteria",
     ],
     assistant: [
       {
-        text: "None of these three reports from Dr. Molina at Clínica Santa María were in the original request. Matched against the plan's criteria, tap a report to see the exact passage:",
+        text: "None of these three reports from Dr. Vidal at Clínica Santa María were in the original request. Matched against the plan's criteria, tap a report to see the exact passage:",
         card: "criteria",
         cardProps: { after: true },
       },

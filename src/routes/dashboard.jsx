@@ -12,7 +12,7 @@ export const Route = createFileRoute("/dashboard")({
 const TIMELINE = [
   { t: "Level 1 appeal denied on Nov 18, 2026", d: "Pacific Crest Health Plan: preference over Alvaiz / Doptelet not shown" },
   { t: "Criteria checked", d: "2 of 5 met from UCSF and John Muir MyChart records" },
-  { t: "Clínica Santa María reports added", d: "3 reports from Dr. Molina matched the 3 open criteria" },
+  { t: "Clínica Santa María reports added", d: "3 reports from Dr. Vidal matched the 3 open criteria" },
   { t: "Brief sent to Dr. Ruiz and Priya Nair, PharmD", d: "They wrote the Level 2 appeal letters" },
   { t: "Level 2 appeal approved", d: "Coverage granted for Promacta" },
 ];
