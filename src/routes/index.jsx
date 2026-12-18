@@ -6,6 +6,7 @@ import HeroFolder from "@/components/HeroFolder";
 import HeroImage from "@/components/HeroImage";
 import RotatingBlank from "@/components/RotatingBlank";
 import WaitlistForm from "@/components/WaitlistForm";
+import AssistantMenu from "@/components/AssistantMenu";
 import HowItWorks from "@/components/how/HowItWorks";
 import { SAFETY } from "@/lib/caseData";
 import { WAITLIST_ENABLED } from "@/lib/waitlist";
@@ -43,6 +44,9 @@ function Home() {
                   Get early access
                 </a>
               )}
+            </div>
+            <div className="mt-3">
+              <AssistantMenu />
             </div>
           </motion.div>
         </div>
