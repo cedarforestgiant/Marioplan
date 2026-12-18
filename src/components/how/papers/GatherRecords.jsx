@@ -31,7 +31,7 @@ function Paperclip({ front = false }) {
 // A made-up patient portal wordmark, in the style of the portals hospitals print from (not any real brand).
 function PortalMark() {
   return (
-    <div className="flex items-center gap-1.5 pl-7">
+    <div className="flex items-center gap-1.5">
       <svg className="h-[18px] w-[18px]" viewBox="0 0 18 18" aria-hidden="true">
         <rect width="18" height="18" rx="4.5" fill="#1d6fb8" />
         <path d="M9 13.6 C 5 11 3.6 9.2 3.6 7.2 a2.7 2.7 0 0 1 5.4 -0.9 a2.7 2.7 0 0 1 5.4 0.9 C 14.4 9.2 13 11 9 13.6 Z" fill="#fff" />
@@ -81,11 +81,11 @@ export default function GatherRecords({ active, still }) {
             <div className="mt-[21px]">*** Fin del informe ***</div>
           </div>
 
-          <Note {...p} delay={1.5} className="left-[228px] top-[62px] rotate-[-5deg] text-[17px] leading-[1.05]">
+          <Note {...p} delay={1.5} className="left-[224px] top-[62px] rotate-[-5deg] text-[15.5px] leading-[1.05]">
             <svg className="absolute -left-[22px] top-[10px] h-4 w-5 overflow-visible" viewBox="0 0 20 16" aria-hidden="true">
               <path d="M19 6 C 13 4, 8 5, 2 9 M2 9 L8 3 M2 9 L9 12" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            relevant foreign<br />medical records<br />improve<br />the appeal!
+            relevant foreign<br />medical records<br />improve the appeal!
           </Note>
         </Sheet>
       </Drop>
