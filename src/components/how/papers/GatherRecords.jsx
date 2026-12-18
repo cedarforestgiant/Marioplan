@@ -1,6 +1,6 @@
 import { Drop, HandCircle, INK, Lines, Note, Sheet } from "@/components/how/papers/parts";
 
-const LAB_ROWS = [["09-ENE", "18"], ["14-MAY", "85"], ["02-JUL", "112"], ["10-SEP", "130"]];
+const LAB_ROWS = [["09-ENE", "18"], ["14-MAY", "52"], ["02-JUL", "61"], ["10-SEP", "70"]];
 
 // Continuous-feed printer paper: pale green bars, perforated tractor strips with sprocket holes.
 const GREEN_BAR = "repeating-linear-gradient(to bottom, rgb(214 236 218 / 0.8) 0 21px, transparent 21px 42px)";

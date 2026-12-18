@@ -10,7 +10,7 @@ export const CASES = {
     path: "/demo",
     title: "Dad's Promacta appeal",
     label: "Promacta",
-    sub: "Low platelets (ITP)",
+    sub: "Low platelets (high-risk MDS)",
     kase: CASE,
     intro: INTRO,
     turns: TURNS,

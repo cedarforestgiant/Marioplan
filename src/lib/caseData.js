@@ -23,12 +23,12 @@ export const SOURCES = {
   jmEd: {
     short: "John Muir ED discharge summary, Oct 2, 2026",
     origin: "John Muir MyChart",
-    excerpt: "Isolated thrombocytopenia, history of ITP diagnosed Jan 2026 per patient. On eltrombopag. Refer to hematology.",
+    excerpt: "Seen after a fall, no bleeding. Platelets 58×10⁹/L. History of MDS diagnosed Jan 2026 abroad, per patient. On eltrombopag. Refer to hematology.",
   },
   ucsfConsult: {
     short: "UCSF Hematology consult note, Oct 14, 2026",
     origin: "UCSF MyChart",
-    excerpt: "Persistent ITP (> 3 months). Platelets 112×10⁹/L on eltrombopag olamine 50 mg. Plan: continue; Dr. E. Ruiz prescribing.",
+    excerpt: "Higher-risk MDS (MDS-EB2, IPSS-R high), bone marrow confirmed. Platelets 64×10⁹/L on eltrombopag olamine 50 mg. Not a transplant candidate. Plan: continue; Dr. E. Ruiz prescribing.",
   },
   molinaNotes: {
     abroad: true,
@@ -36,7 +36,7 @@ export const SOURCES = {
     short: "Dr. Vidal progress notes, Jan–Apr 2026",
     origin: "Dr. Andrés Vidal, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
-      "Feb 2026: prednisone 1 mg/kg, platelets 64 at week 2. Mar: relapse to 22 after taper. IVIG 1 g/kg ×2, response ~10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
+      "Jan 2026: higher-risk MDS (MDS-EB2) with severe thrombocytopenia. Azacitidine cycles 1–4 (Jan–Apr): platelets stayed 12–25, platelet transfusions every 7–10 days. Apr: start eltrombopag olamine (Revolade) 50 mg daily.",
   },
   molinaLetter: {
     abroad: true,
@@ -44,14 +44,14 @@ export const SOURCES = {
     short: "Dr. Vidal treatment summary letter, Sep 12, 2026",
     origin: "Dr. Andrés Vidal, Hematology, Clínica Santa María (Santiago, Chile)",
     excerpt:
-      "Eltrombopag olamine is the preferred agent given failed first-line therapy and a stable response. Recommend continuation without change of formulation or agent.",
+      "Eltrombopag olamine is the preferred agent given inadequate platelet response to azacitidine and a stable, transfusion-free response since May. Recommend continuation without change of formulation or agent.",
   },
   csmLabs: {
     abroad: true,
     file: "CSM_Platelet_Trend_Jan-Sep_2026.pdf",
     short: "Clínica Santa María platelet trend report, Jan–Sep 2026",
     origin: "Clinical laboratory, Clínica Santa María (Santiago, Chile)",
-    excerpt: "Baseline platelets 18×10⁹/L (Jan 9, 2026). On eltrombopag: 85–130×10⁹/L across 6 visits (May–Sep 2026).",
+    excerpt: "Baseline platelets 18×10⁹/L (Jan 9, 2026), transfusion-dependent. On eltrombopag: 52–70×10⁹/L across 6 visits (May–Sep 2026), no transfusions.",
   },
 };
 
@@ -60,23 +60,23 @@ export const NEW_SOURCE_IDS = ["molinaNotes", "molinaLetter", "csmLabs"];
 // Plan prior authorization criteria (simulated), before and after adding outside records.
 export const CRITERIA = [
   {
-    label: "Diagnosis of persistent or chronic ITP (≥ 3 months)",
-    before: { met: true, note: "Persistent ITP documented by UCSF Hematology; ED visit confirms diagnosis since Jan 2026", sources: ["ucsfConsult", "jmEd"] },
+    label: "Diagnosis of MDS with clinically significant thrombocytopenia",
+    before: { met: true, note: "Higher-risk MDS documented by UCSF Hematology; ED visit confirms diagnosis since Jan 2026", sources: ["ucsfConsult", "jmEd"] },
   },
   {
     label: "Prescribed by or in consultation with a hematologist",
     before: { met: true, note: "Prescriber: Dr. Elena Ruiz, UCSF Hematology", sources: ["ucsfConsult"] },
   },
   {
-    label: "Baseline platelets < 30×10⁹/L, or increased bleeding risk",
-    before: { met: false, note: "Connected records only show on-treatment counts (95–130×10⁹/L)" },
-    after: { note: "Baseline 18×10⁹/L at diagnosis, Jan 9, 2026", sources: ["csmLabs"] },
+    label: "Baseline platelets < 30×10⁹/L, or platelet transfusion dependence",
+    before: { met: false, note: "Connected records only show on-treatment counts (58–64×10⁹/L)" },
+    after: { note: "Baseline 18×10⁹/L at diagnosis, Jan 9, 2026, with regular platelet transfusions", sources: ["csmLabs"] },
   },
   {
-    label: "Insufficient response or intolerance to corticosteroids or IVIG",
+    label: "Inadequate platelet response to prior MDS therapy",
     before: { met: false, note: "No prior therapy documented" },
     after: {
-      note: "Prednisone 1 mg/kg (Feb 2026): rose to 64, relapsed to 22 within 3 weeks of taper. IVIG 1 g/kg ×2 (Mar 2026): response lasted ~10 days.",
+      note: "Azacitidine cycles 1–4 (Jan–Apr 2026): platelets stayed 12–25×10⁹/L, transfusions every 7–10 days.",
       sources: ["molinaNotes"],
     },
   },
@@ -84,7 +84,7 @@ export const CRITERIA = [
     label: "Formulary exception: medical reason preferred alternatives (Alvaiz, Doptelet) are not appropriate",
     before: { met: false, note: "Not addressed. This is the insurer's stated reason for denial." },
     after: {
-      note: "Stable at 85–130×10⁹/L on eltrombopag olamine since Apr 2026. Treating hematologist advises against switching to Alvaiz (different formulation, requires re-titration) or Doptelet (different agent) while response is stable.",
+      note: "Stable at 52–70×10⁹/L and transfusion-free on eltrombopag olamine since May 2026. Treating hematologist advises against switching to Alvaiz (different formulation, requires re-titration) or Doptelet (different agent) while response is stable.",
       sources: ["molinaLetter", "csmLabs"],
     },
   },
