@@ -80,7 +80,7 @@ export default function DemoChat({ caseId, autoplay, onDone }) {
           <div ref={threadRef} className="flex-1 overflow-y-auto px-5 py-6">
             <Thread intro={c.intro} turns={turns} step={step} pending={pending} extras={extras} />
           </div>
-          <div className="border-t border-border p-4">
+          <div className="border-t border-border p-3 sm:p-4">
             <Composer turns={turns} step={step} busy={!!pending} onSend={send} model={model} onModel={setModel} endText={c.endText} finish={c.finish} />
           </div>
         </section>
