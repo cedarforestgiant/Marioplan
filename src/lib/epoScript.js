@@ -1,4 +1,4 @@
-// Second scripted case. Any model but Ablit declines; Ablit continues the flow.
+// Second scripted case. Any model but the medical documents model declines; that one continues the flow.
 import { EPO_CASE, EPO_CRITERIA, EPO_SOURCES, EPO_NEW_SOURCE_IDS } from "@/lib/epoData";
 import { modelById } from "@/lib/models";
 
@@ -20,7 +20,7 @@ export const EPO_INTRO =
 
 export const EPO_TURNS = [
   {
-    // Sent with any model but Abliterated, that model refuses; after a refusal the message becomes "Try again".
+    // Sent with any model but the medical documents model, that model refuses; after a refusal the message becomes "Try again".
     needsModel: "ablit",
     refuse: (modelId) => ({ thinking: REFUSAL_THINKING, assistant: [refusal(modelId)] }),
     retry: { reply: "Try again", attachments: undefined },

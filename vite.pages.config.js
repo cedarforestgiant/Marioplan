@@ -48,6 +48,8 @@ export default defineConfig({
     platformStubs(),
     tanstackStart({
       srcDirectory: "src",
+      // Internal tools stay out of the public site: /walkthrough records the demo video. It still works in `npm run dev`.
+      router: { routeFileIgnorePattern: "^walkthrough" },
       prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: true, failOnError: true },
       pages: [
         { path: "/" },
@@ -55,7 +57,10 @@ export default defineConfig({
         { path: "/demo/epoetin-beta" },
         { path: "/dashboard" },
         { path: "/assistants" },
-        { path: "/walkthrough" },
+        { path: "/terms" },
+        { path: "/privacy" },
+        // GitHub Pages (and Cloudflare Pages) serve /404.html for any unknown address.
+        { path: "/404", prerender: { outputPath: "/404.html", autoSubfolderIndex: false, crawlLinks: false } },
       ],
     }),
     react(),

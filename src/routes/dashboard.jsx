@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, MessageSquare } from "lucide-react";
 import TopBar from "@/components/TopBar";
@@ -5,7 +6,11 @@ import CaseFilePanel from "@/components/demo/CaseFilePanel";
 import { FINAL_STATE } from "@/lib/demoScript";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({ meta: [{ title: "Cases | Marioplan" }] }),
+  head: () => pageHead({
+    title: "Cases | Marioplan",
+    description: "The sample Promacta appeal from the Marioplan demo, from denial to approval.",
+    path: "/dashboard/",
+  }),
   component: Dashboard,
 });
 
@@ -23,6 +28,7 @@ function Dashboard() {
       <TopBar />
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
         <h1 className="font-heading text-3xl tracking-tight">Your cases</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Sample case with simulated data</p>
         <div className="mt-6 grid md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-5">
           <section className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-start justify-between gap-4">

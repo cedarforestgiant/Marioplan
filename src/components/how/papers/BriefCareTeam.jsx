@@ -4,7 +4,7 @@ import { Drop, Lines, Sheet } from "@/components/how/papers/parts";
 
 const POINTS = [
   { t: "Baseline platelets below the plan's threshold", s: 1 },
-  { t: "Steroids and IVIG tried first, without lasting response", s: 2 },
+  { t: "MDS therapy tried first, platelets stayed low", s: 2 },
   { t: "Why the formulary alternatives aren't appropriate", s: 3 },
 ];
 
