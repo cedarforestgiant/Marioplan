@@ -16,7 +16,9 @@ export default function SiteFooter() {
         <Link to="/terms" className={LINK}>Terms and conditions</Link>
         <Link to="/privacy" className={LINK}>Privacy policy</Link>
         <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>{CONTACT_EMAIL}</a>
-        <span>© 2026 {LEGAL_ENTITY}</span>
+        {/* The page font (Atkinson Hyperlegible Next) draws zero with a slash, which makes a year read like code.
+            Set the year in Inter, scaled to Atkinson's size, so it reads as ordinary text. */}
+        <span>© <span className="font-body text-[0.94em]">2026</span> {LEGAL_ENTITY}</span>
       </nav>
     </footer>
   );
