@@ -66,7 +66,8 @@ export default function WaitlistForm() {
       <AnimatePresence mode="wait" initial={false}>
         {status === "done" ? (
           <motion.div key="done" role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-            className="flex h-14 max-w-lg items-center gap-3 rounded-full border border-border bg-card px-5 shadow-sm">
+            // Same space below as the form's reserved error line, so the privacy note stays put.
+            className="mb-[1.875rem] flex h-14 max-w-lg items-center gap-3 rounded-full border border-border bg-card px-5 shadow-sm">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" />
             <div className="min-w-0 truncate">
               <span className="font-medium">You're on the list.</span>{" "}
