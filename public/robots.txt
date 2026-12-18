@@ -1,0 +1,15 @@
+# Temporary: keep the site out of search engines and web archives for now.
+# To reopen, replace everything below with:
+#   User-agent: *
+#   Allow: /
+
+# Internet Archive (Wayback Machine)
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+# Everyone else, including all search engines
+User-agent: *
+Disallow: /
