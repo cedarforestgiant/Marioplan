@@ -25,7 +25,7 @@ export default function MyStory() {
         <p>
           I should have felt relief. Instead I was chagrined. Caregiving is already a part time job, and families facing a
           fatal prognosis shouldn’t need their deepest zeal to get drugs they qualify for. Doctors and pharmacists shouldn’t
-          have to moonlight as transcriptionists to shepherd appeals processes either. AI is what got us through. But it’s a
+          have to moonlight as transcriptionists to shepherd appeals processes either. AI was critical to winning drug coverage. But it’s a
           tool, not a fix, and insurers can use it too. So until the system changes, patients and their care teams may want
           to learn to use it better than they do. That’s why I built Marioplan.
         </p>
