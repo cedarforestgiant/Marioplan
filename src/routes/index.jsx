@@ -19,10 +19,10 @@ function Home() {
   return (
     <div className="min-h-screen font-care">
       <TopBar />
-      <section className="relative mx-auto max-w-[1600px] overflow-hidden">
-        <HeroImage />
+      <section className="relative overflow-hidden">
         <div className="relative mx-auto max-w-6xl px-6 pt-[84vw] pb-16 md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
-          <motion.div className="max-w-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <HeroImage />
+          <motion.div className="relative max-w-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="text-[2.2rem] sm:text-[3.1rem] font-normal leading-[1.14] tracking-[-0.015em]">
               A denial isn’t <br />
               <span className="whitespace-nowrap">the last word</span>
