@@ -73,7 +73,7 @@ export default function GatherRecords({ active, still }) {
             <svg className="absolute -left-[22px] top-[10px] h-4 w-5 overflow-visible" viewBox="0 0 20 16" aria-hidden="true">
               <path d="M19 6 C 13 4, 8 5, 2 9 M2 9 L8 3 M2 9 L9 12" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            foreign medical<br />records improve<br />the appeal!
+            relevant foreign<br />medical records<br />improve<br />the appeal!
           </Note>
         </Sheet>
       </Drop>
