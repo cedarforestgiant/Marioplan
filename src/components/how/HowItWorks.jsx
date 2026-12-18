@@ -10,12 +10,12 @@ import BriefCareTeam from "@/components/how/papers/BriefCareTeam";
 const STEPS = [
   {
     t: "Evaluate the problem",
-    d: "A denial letter, a claim rejected at the pharmacy, a drug dropped from the plan's list: Marioplan works out what's blocking access, what the plan wants to see, and what's due when.",
+    d: "Marioplan helps work out what's blocking access, whether your obstacle is prior authorization, appeals denial, or simply high cost.",
     Scene: EvaluateProblem,
   },
   {
     t: "Gather the records",
-    d: "Marioplan helps you collect the records that make the case. Get second opinions, see if better insurance plans are available, or find the missing evidence that supports your case, such as your outside lab results or overseas medical records.",
+    d: "Marioplan helps you collect the records that make the case. Get second opinions, see if better insurance plans are available, or find the missing evidence that supports your drug access.",
     Scene: GatherRecords,
   },
   {
@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     t: "Brief your care team",
-    d: "Marioplan turns your chosen path into clear, sourced talking points and a draft letter your doctor and pharmacist can review, sign and submit.",
+    d: "Marioplan turns your chosen path into clear steps to pursue your case effectively and in collaboration with your caregivers and health professionals.",
     Scene: BriefCareTeam,
   },
 ];

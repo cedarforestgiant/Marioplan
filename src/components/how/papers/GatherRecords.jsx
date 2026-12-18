@@ -64,11 +64,11 @@ export default function GatherRecords({ active, still }) {
             <div className="mt-[21px]">*** Fin del informe ***</div>
           </div>
 
-          <Note {...p} delay={1.5} className="left-[234px] top-[64px] rotate-[-5deg] text-[21px] leading-[0.95]">
+          <Note {...p} delay={1.5} className="left-[228px] top-[62px] rotate-[-5deg] text-[17px] leading-[1.05]">
             <svg className="absolute -left-[22px] top-[10px] h-4 w-5 overflow-visible" viewBox="0 0 20 16" aria-hidden="true">
               <path d="M19 6 C 13 4, 8 5, 2 9 M2 9 L8 3 M2 9 L9 12" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            the records<br />the insurer<br />never saw
+            adding your<br />relevant foreign<br />medical records<br />can improve<br />the appeal case!
           </Note>
         </Sheet>
       </Drop>
