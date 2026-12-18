@@ -53,7 +53,8 @@ function Home() {
       </section>
       <main className="mx-auto max-w-6xl px-6">
         <section className="border-t border-border py-14">
-          <div className="max-w-2xl">
+          <h2 className="text-2xl font-normal tracking-[-0.01em]">Example cases</h2>
+          <div className="mt-6 max-w-2xl">
             <HeroFolder />
           </div>
         </section>

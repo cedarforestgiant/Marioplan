@@ -12,11 +12,11 @@ export default function HeroFolder() {
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }}
         className="relative rounded-xl rounded-tl-none bg-card border border-border shadow-[0_30px_60px_-30px_rgba(15,27,45,0.35)] p-7">
         <div className="absolute bottom-full -left-px translate-y-px max-w-[80%] leading-snug rounded-t-lg bg-card border border-b-0 border-border px-4 pt-2 pb-1.5 text-xs font-medium text-muted-foreground">
-          Case: 68 year-old man with MDS
+          Medication appeal
         </div>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-sm text-muted-foreground">Create a second appeal for Medicare Advantage Prior Authorization of</div>
+            <div className="text-sm text-muted-foreground">Case: age 68 male with MDS prepares a second appeal for Medicare Advantage Prior Authorization of</div>
             <div className="mt-1 text-[1.4rem] font-normal tracking-[-0.01em]">{CASE.medication}</div>
             <div className="text-sm text-muted-foreground">{CASE.tier}</div>
           </div>
