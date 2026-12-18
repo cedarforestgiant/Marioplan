@@ -69,30 +69,40 @@ function CaseCard({ item, front }) {
   );
 }
 
-// Where a folder that isn't being read lies: pushed off to the right and turned,
-// as if tossed onto the desk. Wide screens have empty space to the right of the
-// column, so the folder sprawls into it; narrow screens get a smaller nudge.
+// Where the folders that aren't being read lie: pushed off to the right and turned,
+// as if tossed onto the desk. Each one deeper in the pile lies further right and
+// higher, so its tab clears the ones above it. Wide screens have empty space to the
+// right of the column, so the pile sprawls into it; narrow screens fan upward.
 const STREWN = {
-  lg: { x: 190, y: 26, rotate: -6 },
-  sm: { x: 8, y: -6, rotate: -3 },
-  base: { x: 6, y: -8, rotate: -3.5 },
+  xl: [{ x: 190, y: 26, rotate: -6 }, { x: 260, y: -14, rotate: -3.5 }, { x: 320, y: -54, rotate: -1.5 }],
+  lg: [{ x: 150, y: 22, rotate: -5 }, { x: 200, y: -16, rotate: -3 }, { x: 240, y: -54, rotate: -1.5 }],
+  sm: [{ x: 8, y: -6, rotate: -3 }, { x: 14, y: -38, rotate: -2 }, { x: 20, y: -70, rotate: -1 }],
+  base: [{ x: 6, y: -8, rotate: -3.5 }, { x: 10, y: -40, rotate: -2.5 }, { x: 14, y: -72, rotate: -1.5 }],
 };
 
-function useStrewnPose() {
-  const [pose, setPose] = useState(STREWN.lg);
+// A pile deeper than the table above keeps fanning out the same way.
+function strewnPose(poses, depth) {
+  if (depth <= poses.length) return poses[depth - 1];
+  const last = poses[poses.length - 1];
+  const prev = poses[poses.length - 2] ?? { x: 0, y: 0, rotate: 0 };
+  const k = depth - poses.length;
+  return { x: last.x + k * (last.x - prev.x), y: last.y + k * (last.y - prev.y), rotate: last.rotate };
+}
+
+function useStrewnPoses() {
+  const [poses, setPoses] = useState(STREWN.xl);
   useEffect(() => {
-    const lg = window.matchMedia("(min-width: 1024px)");
-    const sm = window.matchMedia("(min-width: 640px)");
-    const update = () => setPose(lg.matches ? STREWN.lg : sm.matches ? STREWN.sm : STREWN.base);
+    const queries = [
+      ["xl", window.matchMedia("(min-width: 1280px)")],
+      ["lg", window.matchMedia("(min-width: 1024px)")],
+      ["sm", window.matchMedia("(min-width: 640px)")],
+    ];
+    const update = () => setPoses(STREWN[queries.find(([, q]) => q.matches)?.[0] ?? "base"]);
     update();
-    lg.addEventListener("change", update);
-    sm.addEventListener("change", update);
-    return () => {
-      lg.removeEventListener("change", update);
-      sm.removeEventListener("change", update);
-    };
+    queries.forEach(([, q]) => q.addEventListener("change", update));
+    return () => queries.forEach(([, q]) => q.removeEventListener("change", update));
   }, []);
-  return pose;
+  return poses;
 }
 
 // Case folders on a desk: the one being read lies square on top; the others lie
@@ -101,19 +111,18 @@ function useStrewnPose() {
 // it up and puts it on top of the pile.
 export default function HeroFolder({ cases = EXAMPLE_CASES }) {
   const [active, setActive] = useState(0);
-  const strewn = useStrewnPose();
+  const poses = useStrewnPoses();
+  // Folders fanned upward need room above the pile so their tabs don't overlap the heading.
+  const lift = Math.max(0, ...cases.slice(1).map((_, d) => -strewnPose(poses, d + 1).y));
   return (
     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
-      className="relative pb-16 lg:pb-20">
+      className="relative pb-16 lg:pb-20" style={{ paddingTop: lift }}>
       <div role="tablist" aria-label="Example cases" className="relative grid">
         {cases.map((item, i) => {
           const isActive = i === active;
           // Strewn folders stack a little further out and more turned the deeper they lie.
           const depth = (i - active + cases.length) % cases.length;
-          const spread = 1 + (depth - 1) * 0.4;
-          const pose = isActive
-            ? { x: 0, y: 0, rotate: 0 }
-            : { x: strewn.x * spread, y: strewn.y * spread, rotate: strewn.rotate * spread };
+          const pose = isActive ? { x: 0, y: 0, rotate: 0 } : strewnPose(poses, depth);
           return (
             <motion.div key={item.tab}
               initial={false}
