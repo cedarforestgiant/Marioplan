@@ -10,19 +10,19 @@ const ctaClass =
 export const EXAMPLE_CASES = [
   {
     tab: "Medication appeal",
-    context: "Case: age 68 male with MDS needs a second appeal for Medicare Advantage Prior Authorization of",
+    context: "Case: age 68 male with MDS needs a second appeal for a formulary exception under his Medicare Advantage plan for",
     title: CASE.medication,
     subtitle: CASE.tier,
     badge: "1st Appeal Denied",
     recordsLabel: "Original request submitted with supporting patient records from:",
     records: "MyChart UCSF, MyChart John Muir",
-    quoteLabel: "Reason for denial of first appeal:",
+    quoteLabel: "Insurer's reason for denial of first appeal:",
     quote: CASE.insurerQuote,
   },
   {
     tab: "Change insurance plans",
     context: "Case: age 68 male with MDS missed his Medigap signup window and needs",
-    title: "Comprehensive coverage for his high risk condition",
+    title: "Comprehensive insurance coverage for his high risk condition",
     subtitle: "Requires access to specialized clinic and medications",
     badge: "Medigap window missed",
     recordsLabel: "Plan coverage checked against patient records from:",
@@ -44,7 +44,7 @@ function CaseCard({ item, front, first }) {
         <div>
           <div className="text-sm text-muted-foreground">{item.context}</div>
           <div className="mt-1 text-[1.4rem] font-normal tracking-[-0.01em]">{item.title}</div>
-          <div className="text-sm text-muted-foreground">{item.subtitle}</div>
+          <div className="text-sm italic text-muted-foreground">{item.subtitle}</div>
         </div>
         <span className="shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">{item.badge}</span>
       </div>
