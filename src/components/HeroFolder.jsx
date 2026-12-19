@@ -117,7 +117,7 @@ export default function HeroFolder({ cases = EXAMPLE_CASES }) {
   return (
     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
       className="relative pb-16 lg:pb-20" style={{ paddingTop: lift }}>
-      <div role="tablist" aria-label="Example cases" className="relative grid">
+      <div role="tablist" aria-label="Example cases" className="relative isolate grid">
         {cases.map((item, i) => {
           const isActive = i === active;
           // Strewn folders stack a little further out and more turned the deeper they lie.
@@ -147,8 +147,12 @@ export default function HeroFolder({ cases = EXAMPLE_CASES }) {
                   {item.tab}
                 </motion.button>
               </div>
-              <div id={`case-panel-${i}`} role="tabpanel" aria-hidden={!isActive} inert={!isActive} className="pointer-events-auto flex-1">
-                <CaseCard item={item} front={isActive} />
+              {/* The panel itself stays clickable so a click anywhere on a strewn folder
+                  picks it up; only its contents are inert while it lies underneath. */}
+              <div id={`case-panel-${i}`} role="tabpanel" aria-hidden={!isActive} className="pointer-events-auto flex flex-1 flex-col">
+                <div inert={!isActive} className="flex flex-1 flex-col">
+                  <CaseCard item={item} front={isActive} />
+                </div>
               </div>
             </motion.div>
           );
