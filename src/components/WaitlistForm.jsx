@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, animate, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2, Pencil } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,11 @@ import { ROLES, joinWaitlist, validateSignup } from "@/lib/waitlist";
 
 const SPRING = { type: "spring", stiffness: 380, damping: 36, mass: 0.9 };
 const FADE = { duration: 0.2, ease: "easeOut" };
+const TOSS_S = 0.75;
+// When the email glides to the line below the row (phones), the field empties at once so there's only one copy.
+const EMAIL_FIELD = {
+  exit: (flying) => (flying ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, x: -10, transition: FADE }),
+};
 
 // One pill-shaped row that never changes size. Step 1: Email + arrow. Step 2 (after the arrow or Enter): the
 // email shrinks to an editable chip, "I'm a…" slides into the freed space and opens its menu on its own, and the
@@ -23,12 +28,37 @@ export default function WaitlistForm() {
   const submitRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const moved = useRef(false); // only move focus after the visitor switches steps, never on page load
+  // On phones the email leaves the row for the line below it. Rather than fade out and reappear, the typed text
+  // glides from the field to its new spot, so it's clear it was kept. flyFrom holds where the text started.
+  const flyFrom = useRef(null);
+  const flew = useRef(false);
+  const emailTextRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const from = flyFrom.current;
+    const el = emailTextRef.current;
+    flyFrom.current = null;
+    if (step !== "role" || !from || !el) return;
+    flew.current = true;
+    const to = el.getBoundingClientRect();
+    const scale = from.fontSize / parseFloat(getComputedStyle(el).fontSize);
+    // A playful toss: the email hops up a little, arcs down to the line with a slight tilt, and settles with a
+    // small bounce. Unhurried on purpose, so it's easy to follow with your eyes.
+    const dx = from.x - to.left;
+    const dy = from.y - (to.top + to.height / 2);
+    animate(el, { x: [dx, 0], scale: [scale, 1] }, { duration: TOSS_S, ease: [0.25, 0.8, 0.3, 1] });
+    animate(el, { y: [dy, dy - 14, 0, -5, 0], rotate: [0, -5, 2, -1, 0] },
+      { duration: TOSS_S, times: [0, 0.28, 0.72, 0.86, 1], ease: ["easeOut", "easeIn", "easeOut", "easeIn"] });
+  }, [step]);
 
   useEffect(() => {
     if (!moved.current) return;
     if (step === "email") return emailRef.current?.focus();
-    // Let the "I'm a…" field finish sliding in, so the menu opens right under it.
-    const t = setTimeout(() => setMenuOpen(true), 220);
+    // Let the "I'm a…" field finish sliding in, so the menu opens right under it. On phones also wait for the
+    // email to land below the row, so the menu doesn't cover it mid-glide.
+    const t = setTimeout(() => setMenuOpen(true), flew.current ? TOSS_S * 1000 + 100 : 220);
+    flew.current = false;
     return () => clearTimeout(t);
   }, [step]);
 
@@ -42,7 +72,16 @@ export default function WaitlistForm() {
   const submit = async (e) => {
     e.preventDefault();
     const invalid = validateSignup({ email: email.trim() });
-    if (step === "email") return invalid ? setError(invalid) : goTo("role");
+    if (step === "email") {
+      if (invalid) return setError(invalid);
+      const input = emailRef.current;
+      if (input && !reduceMotion && window.matchMedia("(max-width: 639px)").matches) {
+        const box = input.getBoundingClientRect();
+        const style = getComputedStyle(input);
+        flyFrom.current = { x: box.left + parseFloat(style.paddingLeft), y: box.top + box.height / 2, fontSize: parseFloat(style.fontSize) };
+      }
+      return goTo("role");
+    }
     // Honeypot: people never see this field, bots fill it in. Pretend it worked.
     if (new FormData(e.currentTarget).get("company")) return setStatus("done");
     if (invalid) return goTo("email");
@@ -78,10 +117,10 @@ export default function WaitlistForm() {
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, transition: FADE }} className="max-w-2xl">
             <div className="relative flex h-14 items-center gap-1.5 rounded-full border border-border bg-card p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)]">
-              <AnimatePresence mode="popLayout" initial={false}>
+              <AnimatePresence mode="popLayout" initial={false} custom={Boolean(flyFrom.current)}>
                 {!onRole && (
                   <motion.div key="email" className="flex min-w-0 flex-1"
-                    initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10, transition: FADE }}>
+                    initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit="exit" variants={EMAIL_FIELD}>
                     <label htmlFor="waitlist-email" className="sr-only">Email</label>
                     <input ref={emailRef} id="waitlist-email" type="email" required autoComplete="email" maxLength={254} placeholder="Email"
                       value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }}
@@ -106,11 +145,12 @@ export default function WaitlistForm() {
                         className="h-11 min-w-0 cursor-pointer gap-2 rounded-full border-0 bg-transparent pl-3 pr-3 text-base shadow-none focus:ring-0 focus-visible:bg-secondary/60 [&>svg]:opacity-60">
                         <SelectValue placeholder="I'm a…" />
                       </SelectTrigger>
-                      <SelectContent align="start" sideOffset={10} className="rounded-2xl p-1 shadow-lg"
+                      <SelectContent align="start" sideOffset={10} className="paper-scatter rounded-2xl p-1 shadow-lg"
                         // Once a role is picked, move on to the Join button so Enter finishes the signup.
                         onCloseAutoFocus={(e) => { if (role) { e.preventDefault(); submitRef.current?.focus(); } }}>
-                        {ROLES.map((r) => (
-                          <SelectItem key={r.value} value={r.value} className="cursor-pointer rounded-xl py-2.5 pl-3 text-base">{r.label}</SelectItem>
+                        {ROLES.map((r, i) => (
+                          <SelectItem key={r.value} value={r.value} className="cursor-pointer rounded-xl py-2.5 pl-3 text-base"
+                            style={{ "--i": i, "--n": ROLES.length, "--r": `${[-3, 2.5, -2, 3, -2.5][i % 5]}deg` }}>{r.label}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -147,10 +187,10 @@ export default function WaitlistForm() {
                 {onRole && !error && (
                   <motion.button key="email-line" type="button" onClick={() => goTo("email")} aria-label={`Edit email, ${email}`}
                     className="group inline-flex max-w-full items-center gap-1.5 text-muted-foreground hover:text-foreground sm:hidden"
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={FADE}>
-                    <span className="min-w-0 truncate">{email.trim()}</span>
-                    <span aria-hidden="true" className="shrink-0 opacity-60">·</span>
-                    <span className="shrink-0 text-foreground/80 underline underline-offset-2 group-hover:text-foreground">Change</span>
+                    initial={flyFrom.current ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={FADE}>
+                    <span ref={emailTextRef} className="min-w-0 origin-left truncate text-foreground">{email.trim()}</span>
+                    <Pencil className="ml-1 h-3.5 w-3.5 shrink-0 opacity-70" />
+                    <span className="shrink-0 underline underline-offset-2 group-hover:text-foreground">Change</span>
                   </motion.button>
                 )}
                 {error && (
