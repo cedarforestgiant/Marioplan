@@ -147,8 +147,12 @@ export default function HeroFolder({ cases = EXAMPLE_CASES }) {
                   {item.tab}
                 </motion.button>
               </div>
-              <div id={`case-panel-${i}`} role="tabpanel" aria-hidden={!isActive} inert={!isActive} className="pointer-events-auto flex-1">
-                <CaseCard item={item} front={isActive} />
+              {/* The panel itself stays clickable so a click anywhere on a strewn folder
+                  picks it up; only its contents are inert while it lies underneath. */}
+              <div id={`case-panel-${i}`} role="tabpanel" aria-hidden={!isActive} className="pointer-events-auto flex flex-1 flex-col">
+                <div inert={!isActive} className="flex flex-1 flex-col">
+                  <CaseCard item={item} front={isActive} />
+                </div>
               </div>
             </motion.div>
           );
