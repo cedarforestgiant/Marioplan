@@ -13,10 +13,6 @@ const EMAIL_FIELD = {
   exit: (flying) => (flying ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, x: -10, transition: FADE }),
 };
 
-// One pill-shaped row that never changes size. Step 1: Email + arrow. Step 2 (after the arrow or Enter): the
-// email shrinks to an editable chip, "I'm a…" slides into the freed space and opens its menu on its own, and the
-// arrow widens into "Join the waitlist". Pressing Join before picking a role reopens the menu.
-// Under Reduce Motion only the fades remain.
 // Blurs the field and resolves once the on-screen keyboard has closed (or right away if none is open). On phones
 // the keyboard shrinks the visual viewport, so wait for it to grow back, with a time limit in case it never does.
 function closeKeyboard(input) {
@@ -40,6 +36,11 @@ function closeKeyboard(input) {
   });
 }
 
+// One pill-shaped row that never changes size. Step 1: Email + arrow. Step 2 (after the arrow or Enter): the
+// email shrinks to an editable chip, "I'm a…" slides into the freed space and opens its menu on its own, and the
+// arrow widens into "Join the waitlist". Pressing Join before picking a role reopens the menu.
+// The small slides here play under Reduce Motion too, so both feel largely the same; only the
+// playful extras, the hop, tilt and bounce of the email toss, are left out.
 export default function WaitlistForm() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
@@ -71,10 +72,18 @@ export default function WaitlistForm() {
     // small bounce. Unhurried on purpose, so it's easy to follow with your eyes.
     const dx = from.x - to.left;
     const dy = from.y - (to.top + to.height / 2);
+    // Under Reduce Motion the email still moves to its new line, just in a straight, calm glide: no hop, tilt or
+    // bounce, so both versions feel largely the same. (Plain Web Animations here, because framer-motion's
+    // animate() drops x/y movement on its own when Reduce Motion is on.)
+    if (reduceMotion) {
+      el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${scale})` }, { transform: "none" }],
+        { duration: TOSS_S * 1000, easing: "cubic-bezier(0.25, 0.8, 0.3, 1)" });
+      return;
+    }
     animate(el, { x: [dx, 0], scale: [scale, 1] }, { duration: TOSS_S, ease: [0.25, 0.8, 0.3, 1] });
     animate(el, { y: [dy, dy - 14, 0, -5, 0], rotate: [0, -5, 2, -1, 0] },
       { duration: TOSS_S, times: [0, 0.28, 0.72, 0.86, 1], ease: ["easeOut", "easeIn", "easeOut", "easeIn"] });
-  }, [step]);
+  }, [step, reduceMotion]);
 
   useEffect(() => {
     if (!moved.current) return;
@@ -99,7 +108,7 @@ export default function WaitlistForm() {
     if (step === "email") {
       if (invalid) return setError(invalid);
       const input = emailRef.current;
-      if (input && !reduceMotion && window.matchMedia("(max-width: 639px)").matches) {
+      if (input && window.matchMedia("(max-width: 639px)").matches) {
         // The phone keyboard covers the line the email lands on, so the toss would happen out of sight. Close the
         // keyboard first and wait for it to slide away, then toss.
         if (closing.current) return;
@@ -131,7 +140,7 @@ export default function WaitlistForm() {
   const onRole = step === "role";
 
   return (
-    <MotionConfig reducedMotion="user" transition={SPRING}>
+    <MotionConfig reducedMotion="never" transition={SPRING}>
       <AnimatePresence mode="wait" initial={false}>
         {status === "done" ? (
           <motion.div key="done" role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
