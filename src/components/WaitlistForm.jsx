@@ -17,6 +17,29 @@ const EMAIL_FIELD = {
 // email shrinks to an editable chip, "I'm a…" slides into the freed space and opens its menu on its own, and the
 // arrow widens into "Join the waitlist". Pressing Join before picking a role reopens the menu.
 // Under Reduce Motion only the fades remain.
+// Blurs the field and resolves once the on-screen keyboard has closed (or right away if none is open). On phones
+// the keyboard shrinks the visual viewport, so wait for it to grow back, with a time limit in case it never does.
+function closeKeyboard(input) {
+  const vv = window.visualViewport;
+  const open = vv && document.activeElement === input && window.innerHeight - vv.height > 120;
+  input.blur();
+  if (!open) return Promise.resolve();
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      vv.removeEventListener("resize", onResize);
+      clearTimeout(limit);
+      // One more frame so the page has settled where the keyboard was.
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    };
+    const onResize = () => { if (window.innerHeight - vv.height < 60) setTimeout(finish, 80); };
+    vv.addEventListener("resize", onResize);
+    const limit = setTimeout(finish, 700);
+  });
+}
+
 export default function WaitlistForm() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
@@ -32,6 +55,7 @@ export default function WaitlistForm() {
   // glides from the field to its new spot, so it's clear it was kept. flyFrom holds where the text started.
   const flyFrom = useRef(null);
   const flew = useRef(false);
+  const closing = useRef(false);
   const emailTextRef = useRef(null);
   const reduceMotion = useReducedMotion();
 
@@ -76,6 +100,12 @@ export default function WaitlistForm() {
       if (invalid) return setError(invalid);
       const input = emailRef.current;
       if (input && !reduceMotion && window.matchMedia("(max-width: 639px)").matches) {
+        // The phone keyboard covers the line the email lands on, so the toss would happen out of sight. Close the
+        // keyboard first and wait for it to slide away, then toss.
+        if (closing.current) return;
+        closing.current = true;
+        await closeKeyboard(input);
+        closing.current = false;
         const box = input.getBoundingClientRect();
         const style = getComputedStyle(input);
         flyFrom.current = { x: box.left + parseFloat(style.paddingLeft), y: box.top + box.height / 2, fontSize: parseFloat(style.fontSize) };
