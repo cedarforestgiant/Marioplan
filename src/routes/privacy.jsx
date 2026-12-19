@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LegalPage from "@/components/legal/LegalPage";
-import { LEGAL_ENTITY, pageHead } from "@/lib/site";
+import { LEGAL_ENTITY, PRIVACY_VERSION, pageHead } from "@/lib/site";
 
-// Update LAST_UPDATED whenever the text below changes.
-const LAST_UPDATED = "December 18, 2026";
+// Update PRIVACY_VERSION in src/lib/site.js whenever the text below changes. Signups record it.
+const LAST_UPDATED = new Date(`${PRIVACY_VERSION}T00:00:00Z`).toLocaleDateString("en-US", {
+  year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+});
 
 // Who serves the site. If hosting moves (for example to Cloudflare Pages), update this paragraph and LAST_UPDATED.
 const HOSTING =
@@ -29,8 +31,9 @@ const SECTIONS = [
     title: "The early access waitlist",
     body: [
       "When you join the waitlist, we collect your email address, the role you choose (for example family caregiver, patient or clinician) if you choose one, and the date you signed up.",
-      "We use this to email you about Marioplan, including when early access opens, and to understand who the product should serve first. We don't share it with anyone except the service that stores it, described below.",
-      "The waitlist is stored in a database run by Supabase, Inc. Supabase processes it on our behalf and doesn't use it for its own purposes. Website visitors can add a signup but can't read the list.",
+      "We also note how you found the site: the page you joined from, the first page you visited, the name of the website that linked you here (for example google.com, not the full address), and any campaign tags in the link you followed (such as utm_source). We record which version of this policy was in place when you signed up. We don't save your IP address or location with your signup.",
+      "We use this to email you about Marioplan, including when early access opens, to understand who the product should serve first, and to learn how people find us. We don't share it with anyone except the service that stores it, described below.",
+      "The waitlist is stored in a database run by Supabase, Inc. Supabase processes it on our behalf and doesn't use it for its own purposes. Like any web service, Supabase receives your IP address when your browser sends the signup, and may keep it in its logs for security and operations. Website visitors can add a signup but can't read the list.",
       "Please don't send health information, records or details about a case through the waitlist. The demo doesn't collect anything you type or choose: it runs entirely in your browser with sample data.",
     ],
   },
