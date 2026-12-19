@@ -121,9 +121,10 @@
 @keyframes paper-in {
   from { opacity: 0; transform: translateY(-10px) rotate(var(--r)); }
 }
+/* Reduce Motion: same unfold and the same one-by-one arrival, but the options fade in place without the drop
+   and tilt. */
 @media (prefers-reduced-motion: reduce) {
-  .paper-scatter [role="option"] { animation: none; }
-  .paper-scatter.paper-scatter[data-state="open"] { animation: paper-fade 150ms ease-out both; }
+  .paper-scatter [role="option"] { animation-name: paper-fade; animation-timing-function: ease-out; }
 }
 @keyframes paper-fade {
   from { opacity: 0; }
