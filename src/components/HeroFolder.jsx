@@ -117,7 +117,7 @@ export default function HeroFolder({ cases = EXAMPLE_CASES }) {
   return (
     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
       className="relative pb-16 lg:pb-20" style={{ paddingTop: lift }}>
-      <div role="tablist" aria-label="Example cases" className="relative grid">
+      <div role="tablist" aria-label="Example cases" className="relative isolate grid">
         {cases.map((item, i) => {
           const isActive = i === active;
           // Strewn folders stack a little further out and more turned the deeper they lie.
