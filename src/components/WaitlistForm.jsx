@@ -66,11 +66,13 @@ export default function WaitlistForm() {
       <AnimatePresence mode="wait" initial={false}>
         {status === "done" ? (
           <motion.div key="done" role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-            className="flex h-14 max-w-lg items-center gap-3 rounded-full border border-border bg-card px-5 shadow-sm">
+            // Same space below as the form's reserved line, so the privacy note keeps its distance. On phones the
+            // message gets two lines instead of being cut off.
+            className="mb-[1.875rem] max-sm:mb-10 flex min-h-14 max-w-lg items-center gap-3 rounded-3xl border border-border bg-card px-5 py-3 shadow-sm sm:h-14 sm:rounded-full sm:py-0">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" />
-            <div className="min-w-0 truncate">
-              <span className="font-medium">You're on the list.</span>{" "}
-              <span className="text-sm text-muted-foreground">We'll email you when early access opens.</span>
+            <div className="min-w-0 leading-snug sm:truncate">
+              <span className="font-medium max-sm:block">You're on the list.</span>{" "}
+              <span className="text-sm text-muted-foreground max-sm:block">We'll email you when early access opens.</span>
             </div>
           </motion.div>
         ) : (
@@ -138,8 +140,9 @@ export default function WaitlistForm() {
               className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
             {/* Error line. Its space is always reserved, so an error never pushes the page down. On phones it
-                also holds the email, which has no room inside the row next to "I'm a…". */}
-            <div className="mt-2.5 min-h-[1.25rem] px-4 text-sm">
+                also holds the email, which has no room inside the row next to "I'm a…", so it gets a little room below to
+                stay apart from the privacy note. */}
+            <div className="mt-2.5 min-h-[1.25rem] px-4 text-sm max-sm:mb-2.5">
               <AnimatePresence initial={false}>
                 {onRole && !error && (
                   <motion.button key="email-line" type="button" onClick={() => goTo("email")} aria-label={`Edit email, ${email}`}
