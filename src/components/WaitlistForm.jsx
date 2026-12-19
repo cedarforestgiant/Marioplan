@@ -88,9 +88,9 @@ export default function WaitlistForm() {
   useEffect(() => {
     if (!moved.current) return;
     if (step === "email") return emailRef.current?.focus();
-    // Let the "I'm a…" field finish sliding in, so the menu opens right under it. On phones also wait for the
-    // email to land below the row, so the menu doesn't cover it mid-glide.
-    const t = setTimeout(() => setMenuOpen(true), flew.current ? TOSS_S * 1000 + 100 : 220);
+    // Let the "I'm a…" field finish sliding in, so the menu opens right under it. On phones wait a little longer,
+    // until the email is most of the way down, so the menu doesn't cover it mid-flight.
+    const t = setTimeout(() => setMenuOpen(true), flew.current ? 450 : 220);
     flew.current = false;
     return () => clearTimeout(t);
   }, [step]);
