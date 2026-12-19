@@ -149,7 +149,8 @@ export default function WaitlistForm() {
                     className="group inline-flex max-w-full items-center gap-1.5 text-muted-foreground hover:text-foreground sm:hidden"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={FADE}>
                     <span className="min-w-0 truncate">{email.trim()}</span>
-                    <Pencil className="h-3 w-3 shrink-0 opacity-60" />
+                    <span aria-hidden="true" className="shrink-0 opacity-60">·</span>
+                    <span className="shrink-0 text-foreground/80 underline underline-offset-2 group-hover:text-foreground">Change</span>
                   </motion.button>
                 )}
                 {error && (
