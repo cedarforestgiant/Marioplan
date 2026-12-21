@@ -62,6 +62,18 @@ export default function WaitlistForm() {
   const emailTextRef = useRef(null);
   const reduceMotion = useReducedMotion();
 
+  // Visitors who come here from a "Get early access" button have already asked to sign up, so the row is open when
+  // they arrive instead of asking for a second tap. That covers the page being opened at #waitlist and any link to it.
+  useEffect(() => {
+    if (window.location.hash === "#waitlist") setOpen(true);
+    const onClick = (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (link && new URL(link.href, window.location.href).hash === "#waitlist") setOpen(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useLayoutEffect(() => {
     const from = flyFrom.current;
     const el = emailTextRef.current;
