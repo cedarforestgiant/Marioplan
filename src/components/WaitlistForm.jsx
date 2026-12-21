@@ -176,15 +176,19 @@ export default function WaitlistForm() {
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, transition: FADE }} className="max-w-2xl">
-            {!open ? (
-              <motion.button layoutId="waitlist-pill" type="button" onClick={openForm}
-                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-[15px] font-medium shadow-sm transition-colors hover:bg-secondary"
-                style={{ borderRadius: 999 }}>
-                <motion.span layout="position">Enter email</motion.span>
-              </motion.button>
-            ) : (
-            <motion.div layoutId="waitlist-pill" style={{ borderRadius: 999 }}
-              className="relative flex h-14 items-center gap-1.5 rounded-full border border-border bg-card p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)]">
+            {/* One element that is first the small "Enter email" button and then the whole row, so it grows in place.
+                (Swapping two elements with a shared layoutId left the form unable to fade out after Join, so the
+                confirmation never appeared.) */}
+            <motion.div layout style={{ borderRadius: 999 }}
+              className={cn("relative flex items-center rounded-full border border-border bg-card shadow-sm",
+                open
+                  ? "h-14 gap-1.5 p-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)]"
+                  : "h-12 w-fit transition-colors hover:bg-secondary")}>
+              {!open ? (
+                <button type="button" onClick={openForm} className="h-full rounded-full px-6 text-[15px] font-medium">
+                  Enter email
+                </button>
+              ) : (
               <motion.div layout className="flex min-w-0 flex-1 items-center gap-1.5"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...FADE, delay: 0.05 }}>
               <AnimatePresence mode="popLayout" initial={false} custom={Boolean(flyFrom.current)}>
@@ -247,8 +251,8 @@ export default function WaitlistForm() {
                 </AnimatePresence>
               </motion.button>
               </motion.div>
+              )}
             </motion.div>
-            )}
 
             {/* Honeypot, hidden from people and screen readers. */}
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"
