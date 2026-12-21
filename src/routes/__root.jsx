@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
@@ -6,6 +7,7 @@ import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 import { SITE_URL, asset } from "@/lib/site";
+import { recordLanding } from "@/lib/attribution";
 
 const DEFAULT_TITLE = "Marioplan: Medicare care companion for accessing high cost medications";
 const DEFAULT_DESCRIPTION = "Marioplan: Medicare care companion for accessing high cost medications.";
@@ -53,6 +55,8 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // Note how the visitor arrived (first page, referring site, campaign tags), for the waitlist. See attribution.js.
+  useEffect(() => recordLanding(), []);
   return (
     <AuthProvider>
       <Outlet />

@@ -3,6 +3,8 @@
 -- The site is static (GitHub Pages), so the browser writes here with the public anon / publishable key.
 -- Row Level Security makes that safe: visitors can add a signup, nobody using that key can read, change or
 -- delete one. Read the list from the Supabase dashboard (Table Editor), which uses your own account.
+--
+-- Then run waitlist-source.sql, which adds the signup source and consent columns.
 
 create table if not exists public.waitlist (
   id         uuid primary key default gen_random_uuid(),
