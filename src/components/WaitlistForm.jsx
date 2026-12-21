@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnimatePresence, MotionConfig, animate, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2, Pencil } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,6 +45,7 @@ function closeKeyboard(input) {
 export default function WaitlistForm() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
+  const [open, setOpen] = useState(false); // starts as a small "Enter email" button that grows into the row
   const [step, setStep] = useState("email"); // email | role
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [error, setError] = useState(null);
@@ -59,6 +61,18 @@ export default function WaitlistForm() {
   const closing = useRef(false);
   const emailTextRef = useRef(null);
   const reduceMotion = useReducedMotion();
+
+  // Visitors who come here from a "Get early access" button have already asked to sign up, so the row is open when
+  // they arrive instead of asking for a second tap. That covers the page being opened at #waitlist and any link to it.
+  useEffect(() => {
+    if (window.location.hash === "#waitlist") setOpen(true);
+    const onClick = (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (link && new URL(link.href, window.location.href).hash === "#waitlist") setOpen(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useLayoutEffect(() => {
     const from = flyFrom.current;
@@ -136,6 +150,13 @@ export default function WaitlistForm() {
     }
   };
 
+  // Grow the button into the row and put the cursor in the field. The focus has to happen inside the tap itself,
+  // or phones won't raise the keyboard, so the row is rendered right away with flushSync.
+  const openForm = () => {
+    flushSync(() => setOpen(true));
+    emailRef.current?.focus({ preventScroll: true });
+  };
+
   const sending = status === "sending";
   const onRole = step === "role";
 
@@ -155,7 +176,17 @@ export default function WaitlistForm() {
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, transition: FADE }} className="max-w-2xl">
-            <div className="relative flex h-14 items-center gap-1.5 rounded-full border border-border bg-card p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)]">
+            {!open ? (
+              <motion.button layoutId="waitlist-pill" type="button" onClick={openForm}
+                className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-[15px] font-medium shadow-sm transition-colors hover:bg-secondary"
+                style={{ borderRadius: 999 }}>
+                <motion.span layout="position">Enter email</motion.span>
+              </motion.button>
+            ) : (
+            <motion.div layoutId="waitlist-pill" style={{ borderRadius: 999 }}
+              className="relative flex h-14 items-center gap-1.5 rounded-full border border-border bg-card p-1.5 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-[0_0_0_4px_hsl(var(--primary)/0.1)]">
+              <motion.div layout className="flex min-w-0 flex-1 items-center gap-1.5"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...FADE, delay: 0.05 }}>
               <AnimatePresence mode="popLayout" initial={false} custom={Boolean(flyFrom.current)}>
                 {!onRole && (
                   <motion.div key="email" className="flex min-w-0 flex-1"
@@ -200,7 +231,10 @@ export default function WaitlistForm() {
               <motion.button ref={submitRef} layout type="submit" disabled={sending} aria-label={onRole ? undefined : "Continue"}
                 className={cn("inline-flex h-11 shrink-0 items-center justify-center bg-primary text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60",
                   onRole ? "px-5" : "w-11")}
-                style={{ borderRadius: 999 }} whileTap={{ scale: 0.97 }}>
+                style={{ borderRadius: 999 }} whileTap={{ scale: 0.97 }}
+                // When the row has just grown out of the button, the arrow pops in once the row has reached its width.
+                initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+                transition={{ opacity: { ...FADE, delay: 0.24 }, scale: { ...SPRING, delay: 0.24 }, layout: SPRING }}>
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span key={onRole ? "join" : "arrow"} layout="position" className="inline-flex items-center gap-2 whitespace-nowrap"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
@@ -212,7 +246,9 @@ export default function WaitlistForm() {
                   </motion.span>
                 </AnimatePresence>
               </motion.button>
-            </div>
+              </motion.div>
+            </motion.div>
+            )}
 
             {/* Honeypot, hidden from people and screen readers. */}
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true"

@@ -71,9 +71,9 @@ function Home() {
 
         {WAITLIST_ENABLED && (
           <section id="waitlist" className="border-t border-border py-14 scroll-mt-20">
-            <h2 className="text-2xl font-normal tracking-[-0.01em]">Get early access</h2>
+            <h2 className="text-2xl font-normal tracking-[-0.01em]">Early access</h2>
             <p className="mt-2 text-muted-foreground leading-relaxed">
-              Marioplan is in early development. Join the waitlist and we'll reach out once early access is available.
+              Marioplan is in early development. Provide your email and we'll reach out once early access is available.
             </p>
             <div className="mt-6 max-w-2xl">
               <WaitlistForm />
